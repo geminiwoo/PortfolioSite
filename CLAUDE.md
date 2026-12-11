@@ -1,5 +1,7 @@
 # PortfolioSite
 
+**語言：所有 session 的回覆一律使用繁體中文。**
+
 Personal site of 吳承翰 (Cheng-Han Wu). Next.js (App Router) + TypeScript, plain CSS, statically rendered.
 
 - Routes: `/` (app/page.tsx), `/experience`, `/notes`
