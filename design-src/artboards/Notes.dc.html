@@ -1,0 +1,236 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<title>架構筆記｜吳承翰</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@400;600;700&amp;family=Source+Serif+4:opsz,wght@8..60,400;8..60,600;8..60,700&amp;display=swap" rel="stylesheet">
+<style>
+html,body{margin:0}
+body{background:#ffffff}
+a{color:#37352f}a:hover{color:#000000}
+</style>
+</helmet>
+<div style="box-sizing: border-box; width: 100%; max-width: 1180px; margin: 0 auto; padding: 72px 32px 56px; font-family: 'Source Serif 4', 'Noto Serif TC', serif; color: #37352f">
+
+
+
+<nav aria-label="主選單" style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 32px; padding: 14px 24px; border: 1px solid #e9e9e7; border-radius: 10px">
+<a href="Home.dc.html" style="display: inline-flex; align-items: center; gap: 8px; min-height: 44px; font-size: 17px; text-decoration: none; border-bottom: 1px solid #d3d1cb"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11 12 4l9 7"></path><path d="M5 10v10h14V10"></path><path d="M10 20v-6h4v6"></path></svg>首頁</a>
+<a href="Experience.dc.html" style="display: inline-flex; align-items: center; gap: 8px; min-height: 44px; font-size: 17px; text-decoration: none; border-bottom: 1px solid #d3d1cb"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="7" width="18" height="13" rx="2"></rect><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path></svg>專案與成效</a>
+<a href="Notes.dc.html" aria-current="page" style="display: inline-flex; align-items: center; gap: 8px; min-height: 44px; font-size: 17px; text-decoration: none; border-bottom: 2px solid #37352f"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1"></rect><rect x="14" y="14" width="7" height="7" rx="1"></rect><path d="M10 6.5h4a3 3 0 0 1 3 3V14"></path></svg>架構筆記</a>
+</nav>
+
+<div style="margin-top: 56px"><svg aria-hidden="true" width="56" height="56" viewBox="0 0 24 24" fill="none" stroke="#55534e" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1"></rect><rect x="14" y="14" width="7" height="7" rx="1"></rect><rect x="14" y="3" width="7" height="7" rx="1"></rect><path d="M10 6.5h4"></path><path d="M17.5 10v4"></path></svg></div>
+<h1 style="margin: 12px 0 0; font-size: 44px; line-height: 1.2; font-weight: 700">架構筆記</h1>
+<p style="margin: 14px 0 0; padding-bottom: 24px; border-bottom: 1px solid #e9e9e7; font-size: 18px; line-height: 1.7; color: #55534e">我用 Excalidraw 整理系統設計、基礎設施元件與自己專案的架構，邊學邊畫，也當作面試前的複習地圖。</p>
+
+<section style="padding: 44px 0; border-bottom: 1px solid #ededeb">
+<div style="display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 16px; margin-bottom: 24px">
+<h2 style="margin: 0; font-size: 26px; font-weight: 700">系統設計案例</h2>
+<p style="margin: 0; font-size: 15px; color: #6b6a66">System Design 面試題型的完整架構推演 · 4 張</p>
+</div>
+<div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 24px">
+<article style="border: 1px solid #e9e9e7; border-radius: 8px; overflow: hidden; display: flex; flex-direction: column">
+<div data-picture-slot="contain" style="width: 100%; aspect-ratio: 16 / 10; background: #f6f5f3; color: #6b6a66; display: flex; align-items: center; justify-content: center; font-size: 14px; border-bottom: 1px solid #e9e9e7">GoogleNewsDesign.svg</div>
+<div style="padding: 14px 16px 16px; display: flex; flex-direction: column; gap: 10px">
+<h3 style="margin: 0; font-size: 18px; font-weight: 700; line-height: 1.35">Google News</h3>
+<div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px">
+<span style="padding: 2px 8px; border-radius: 4px; background: #e7f0f8; color: #1f4d7a; font-size: 13px">系統設計案例</span>
+<a href="#" style="display: inline-flex; align-items: center; gap: 6px; min-height: 44px; font-size: 14px; text-decoration: none">放大檢視<svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7"></path><path d="M8 7h9v9"></path></svg></a>
+</div>
+</div>
+</article>
+<article style="border: 1px solid #e9e9e7; border-radius: 8px; overflow: hidden; display: flex; flex-direction: column">
+<div data-picture-slot="contain" style="width: 100%; aspect-ratio: 16 / 10; background: #f6f5f3; color: #6b6a66; display: flex; align-items: center; justify-content: center; font-size: 14px; border-bottom: 1px solid #e9e9e7">AdClickAggregator.svg</div>
+<div style="padding: 14px 16px 16px; display: flex; flex-direction: column; gap: 10px">
+<h3 style="margin: 0; font-size: 18px; font-weight: 700; line-height: 1.35">Ad Click Aggregator</h3>
+<div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px">
+<span style="padding: 2px 8px; border-radius: 4px; background: #e7f0f8; color: #1f4d7a; font-size: 13px">系統設計案例</span>
+<a href="#" style="display: inline-flex; align-items: center; gap: 6px; min-height: 44px; font-size: 14px; text-decoration: none">放大檢視<svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7"></path><path d="M8 7h9v9"></path></svg></a>
+</div>
+</div>
+</article>
+<article style="border: 1px solid #e9e9e7; border-radius: 8px; overflow: hidden; display: flex; flex-direction: column">
+<div data-picture-slot="contain" style="width: 100%; aspect-ratio: 16 / 10; background: #f6f5f3; color: #6b6a66; display: flex; align-items: center; justify-content: center; font-size: 14px; border-bottom: 1px solid #e9e9e7">LiveCommentsSystem.svg</div>
+<div style="padding: 14px 16px 16px; display: flex; flex-direction: column; gap: 10px">
+<h3 style="margin: 0; font-size: 18px; font-weight: 700; line-height: 1.35">Live Comments System</h3>
+<div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px">
+<span style="padding: 2px 8px; border-radius: 4px; background: #e7f0f8; color: #1f4d7a; font-size: 13px">系統設計案例</span>
+<a href="#" style="display: inline-flex; align-items: center; gap: 6px; min-height: 44px; font-size: 14px; text-decoration: none">放大檢視<svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7"></path><path d="M8 7h9v9"></path></svg></a>
+</div>
+</div>
+</article>
+<article style="border: 1px solid #e9e9e7; border-radius: 8px; overflow: hidden; display: flex; flex-direction: column">
+<div data-picture-slot="contain" style="width: 100%; aspect-ratio: 16 / 10; background: #f6f5f3; color: #6b6a66; display: flex; align-items: center; justify-content: center; font-size: 14px; border-bottom: 1px solid #e9e9e7">AISystemDesign.svg</div>
+<div style="padding: 14px 16px 16px; display: flex; flex-direction: column; gap: 10px">
+<h3 style="margin: 0; font-size: 18px; font-weight: 700; line-height: 1.35">AI System Design</h3>
+<div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px">
+<span style="padding: 2px 8px; border-radius: 4px; background: #e7f0f8; color: #1f4d7a; font-size: 13px">系統設計案例</span>
+<a href="#" style="display: inline-flex; align-items: center; gap: 6px; min-height: 44px; font-size: 14px; text-decoration: none">放大檢視<svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7"></path><path d="M8 7h9v9"></path></svg></a>
+</div>
+</div>
+</article>
+</div>
+</section>
+<section style="padding: 44px 0; border-bottom: 1px solid #ededeb">
+<div style="display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 16px; margin-bottom: 24px">
+<h2 style="margin: 0; font-size: 26px; font-weight: 700">基礎元件與工具</h2>
+<p style="margin: 0; font-size: 15px; color: #6b6a66">常用元件的內部運作與架構重點 · 6 張</p>
+</div>
+<div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 24px">
+<article style="border: 1px solid #e9e9e7; border-radius: 8px; overflow: hidden; display: flex; flex-direction: column">
+<div data-picture-slot="contain" style="width: 100%; aspect-ratio: 16 / 10; background: #f6f5f3; color: #6b6a66; display: flex; align-items: center; justify-content: center; font-size: 14px; border-bottom: 1px solid #e9e9e7">Kafka.svg</div>
+<div style="padding: 14px 16px 16px; display: flex; flex-direction: column; gap: 10px">
+<h3 style="margin: 0; font-size: 18px; font-weight: 700; line-height: 1.35">Kafka</h3>
+<div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px">
+<span style="padding: 2px 8px; border-radius: 4px; background: #e8f1ec; color: #2b5c3f; font-size: 13px">基礎元件與工具</span>
+<a href="#" style="display: inline-flex; align-items: center; gap: 6px; min-height: 44px; font-size: 14px; text-decoration: none">放大檢視<svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7"></path><path d="M8 7h9v9"></path></svg></a>
+</div>
+</div>
+</article>
+<article style="border: 1px solid #e9e9e7; border-radius: 8px; overflow: hidden; display: flex; flex-direction: column">
+<div data-picture-slot="contain" style="width: 100%; aspect-ratio: 16 / 10; background: #f6f5f3; color: #6b6a66; display: flex; align-items: center; justify-content: center; font-size: 14px; border-bottom: 1px solid #e9e9e7">Redis.svg</div>
+<div style="padding: 14px 16px 16px; display: flex; flex-direction: column; gap: 10px">
+<h3 style="margin: 0; font-size: 18px; font-weight: 700; line-height: 1.35">Redis</h3>
+<div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px">
+<span style="padding: 2px 8px; border-radius: 4px; background: #e8f1ec; color: #2b5c3f; font-size: 13px">基礎元件與工具</span>
+<a href="#" style="display: inline-flex; align-items: center; gap: 6px; min-height: 44px; font-size: 14px; text-decoration: none">放大檢視<svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7"></path><path d="M8 7h9v9"></path></svg></a>
+</div>
+</div>
+</article>
+<article style="border: 1px solid #e9e9e7; border-radius: 8px; overflow: hidden; display: flex; flex-direction: column">
+<div data-picture-slot="contain" style="width: 100%; aspect-ratio: 16 / 10; background: #f6f5f3; color: #6b6a66; display: flex; align-items: center; justify-content: center; font-size: 14px; border-bottom: 1px solid #e9e9e7">Cassandra.svg</div>
+<div style="padding: 14px 16px 16px; display: flex; flex-direction: column; gap: 10px">
+<h3 style="margin: 0; font-size: 18px; font-weight: 700; line-height: 1.35">Cassandra</h3>
+<div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px">
+<span style="padding: 2px 8px; border-radius: 4px; background: #e8f1ec; color: #2b5c3f; font-size: 13px">基礎元件與工具</span>
+<a href="#" style="display: inline-flex; align-items: center; gap: 6px; min-height: 44px; font-size: 14px; text-decoration: none">放大檢視<svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7"></path><path d="M8 7h9v9"></path></svg></a>
+</div>
+</div>
+</article>
+<article style="border: 1px solid #e9e9e7; border-radius: 8px; overflow: hidden; display: flex; flex-direction: column">
+<div data-picture-slot="contain" style="width: 100%; aspect-ratio: 16 / 10; background: #f6f5f3; color: #6b6a66; display: flex; align-items: center; justify-content: center; font-size: 14px; border-bottom: 1px solid #e9e9e7">Docker.svg</div>
+<div style="padding: 14px 16px 16px; display: flex; flex-direction: column; gap: 10px">
+<h3 style="margin: 0; font-size: 18px; font-weight: 700; line-height: 1.35">Docker</h3>
+<div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px">
+<span style="padding: 2px 8px; border-radius: 4px; background: #e8f1ec; color: #2b5c3f; font-size: 13px">基礎元件與工具</span>
+<a href="#" style="display: inline-flex; align-items: center; gap: 6px; min-height: 44px; font-size: 14px; text-decoration: none">放大檢視<svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7"></path><path d="M8 7h9v9"></path></svg></a>
+</div>
+</div>
+</article>
+<article style="border: 1px solid #e9e9e7; border-radius: 8px; overflow: hidden; display: flex; flex-direction: column">
+<div data-picture-slot="contain" style="width: 100%; aspect-ratio: 16 / 10; background: #f6f5f3; color: #6b6a66; display: flex; align-items: center; justify-content: center; font-size: 14px; border-bottom: 1px solid #e9e9e7">Kubernetes.svg</div>
+<div style="padding: 14px 16px 16px; display: flex; flex-direction: column; gap: 10px">
+<h3 style="margin: 0; font-size: 18px; font-weight: 700; line-height: 1.35">Kubernetes</h3>
+<div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px">
+<span style="padding: 2px 8px; border-radius: 4px; background: #e8f1ec; color: #2b5c3f; font-size: 13px">基礎元件與工具</span>
+<a href="#" style="display: inline-flex; align-items: center; gap: 6px; min-height: 44px; font-size: 14px; text-decoration: none">放大檢視<svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7"></path><path d="M8 7h9v9"></path></svg></a>
+</div>
+</div>
+</article>
+<article style="border: 1px solid #e9e9e7; border-radius: 8px; overflow: hidden; display: flex; flex-direction: column">
+<div data-picture-slot="contain" style="width: 100%; aspect-ratio: 16 / 10; background: #f6f5f3; color: #6b6a66; display: flex; align-items: center; justify-content: center; font-size: 14px; border-bottom: 1px solid #e9e9e7">Ansible.svg</div>
+<div style="padding: 14px 16px 16px; display: flex; flex-direction: column; gap: 10px">
+<h3 style="margin: 0; font-size: 18px; font-weight: 700; line-height: 1.35">Ansible</h3>
+<div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px">
+<span style="padding: 2px 8px; border-radius: 4px; background: #e8f1ec; color: #2b5c3f; font-size: 13px">基礎元件與工具</span>
+<a href="#" style="display: inline-flex; align-items: center; gap: 6px; min-height: 44px; font-size: 14px; text-decoration: none">放大檢視<svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7"></path><path d="M8 7h9v9"></path></svg></a>
+</div>
+</div>
+</article>
+</div>
+</section>
+<section style="padding: 44px 0; border-bottom: 1px solid #ededeb">
+<div style="display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 16px; margin-bottom: 24px">
+<h2 style="margin: 0; font-size: 26px; font-weight: 700">DevOps / MLOps</h2>
+<p style="margin: 0; font-size: 15px; color: #6b6a66">部署流程、資安與機器學習平台 · 4 張</p>
+</div>
+<div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 24px">
+<article style="border: 1px solid #e9e9e7; border-radius: 8px; overflow: hidden; display: flex; flex-direction: column">
+<div data-picture-slot="contain" style="width: 100%; aspect-ratio: 16 / 10; background: #f6f5f3; color: #6b6a66; display: flex; align-items: center; justify-content: center; font-size: 14px; border-bottom: 1px solid #e9e9e7">VideoCICD.svg</div>
+<div style="padding: 14px 16px 16px; display: flex; flex-direction: column; gap: 10px">
+<h3 style="margin: 0; font-size: 18px; font-weight: 700; line-height: 1.35">Video CI/CD</h3>
+<div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px">
+<span style="padding: 2px 8px; border-radius: 4px; background: #f8ece0; color: #7a4416; font-size: 13px">DevOps / MLOps</span>
+<a href="#" style="display: inline-flex; align-items: center; gap: 6px; min-height: 44px; font-size: 14px; text-decoration: none">放大檢視<svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7"></path><path d="M8 7h9v9"></path></svg></a>
+</div>
+</div>
+</article>
+<article style="border: 1px solid #e9e9e7; border-radius: 8px; overflow: hidden; display: flex; flex-direction: column">
+<div data-picture-slot="contain" style="width: 100%; aspect-ratio: 16 / 10; background: #f6f5f3; color: #6b6a66; display: flex; align-items: center; justify-content: center; font-size: 14px; border-bottom: 1px solid #e9e9e7">DevSecOps.svg</div>
+<div style="padding: 14px 16px 16px; display: flex; flex-direction: column; gap: 10px">
+<h3 style="margin: 0; font-size: 18px; font-weight: 700; line-height: 1.35">DevSecOps</h3>
+<div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px">
+<span style="padding: 2px 8px; border-radius: 4px; background: #f8ece0; color: #7a4416; font-size: 13px">DevOps / MLOps</span>
+<a href="#" style="display: inline-flex; align-items: center; gap: 6px; min-height: 44px; font-size: 14px; text-decoration: none">放大檢視<svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7"></path><path d="M8 7h9v9"></path></svg></a>
+</div>
+</div>
+</article>
+<article style="border: 1px solid #e9e9e7; border-radius: 8px; overflow: hidden; display: flex; flex-direction: column">
+<div data-picture-slot="contain" style="width: 100%; aspect-ratio: 16 / 10; background: #f6f5f3; color: #6b6a66; display: flex; align-items: center; justify-content: center; font-size: 14px; border-bottom: 1px solid #e9e9e7">MLOps.svg</div>
+<div style="padding: 14px 16px 16px; display: flex; flex-direction: column; gap: 10px">
+<h3 style="margin: 0; font-size: 18px; font-weight: 700; line-height: 1.35">MLOps</h3>
+<div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px">
+<span style="padding: 2px 8px; border-radius: 4px; background: #f8ece0; color: #7a4416; font-size: 13px">DevOps / MLOps</span>
+<a href="#" style="display: inline-flex; align-items: center; gap: 6px; min-height: 44px; font-size: 14px; text-decoration: none">放大檢視<svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7"></path><path d="M8 7h9v9"></path></svg></a>
+</div>
+</div>
+</article>
+<article style="border: 1px solid #e9e9e7; border-radius: 8px; overflow: hidden; display: flex; flex-direction: column">
+<div data-picture-slot="contain" style="width: 100%; aspect-ratio: 16 / 10; background: #f6f5f3; color: #6b6a66; display: flex; align-items: center; justify-content: center; font-size: 14px; border-bottom: 1px solid #e9e9e7">AIWorkflow.svg</div>
+<div style="padding: 14px 16px 16px; display: flex; flex-direction: column; gap: 10px">
+<h3 style="margin: 0; font-size: 18px; font-weight: 700; line-height: 1.35">AI Workflow</h3>
+<div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px">
+<span style="padding: 2px 8px; border-radius: 4px; background: #f8ece0; color: #7a4416; font-size: 13px">DevOps / MLOps</span>
+<a href="#" style="display: inline-flex; align-items: center; gap: 6px; min-height: 44px; font-size: 14px; text-decoration: none">放大檢視<svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7"></path><path d="M8 7h9v9"></path></svg></a>
+</div>
+</div>
+</article>
+</div>
+</section>
+<section style="padding: 44px 0; border-bottom: 1px solid #ededeb">
+<div style="display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 16px; margin-bottom: 24px">
+<h2 style="margin: 0; font-size: 26px; font-weight: 700">Side Projects</h2>
+<p style="margin: 0; font-size: 15px; color: #6b6a66">自己的專案架構 · 2 張</p>
+</div>
+<div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 24px">
+<article style="border: 1px solid #e9e9e7; border-radius: 8px; overflow: hidden; display: flex; flex-direction: column">
+<div data-picture-slot="contain" style="width: 100%; aspect-ratio: 16 / 10; background: #f6f5f3; color: #6b6a66; display: flex; align-items: center; justify-content: center; font-size: 14px; border-bottom: 1px solid #e9e9e7">ExpenseTracker-DevSecOps.svg</div>
+<div style="padding: 14px 16px 16px; display: flex; flex-direction: column; gap: 10px">
+<h3 style="margin: 0; font-size: 18px; font-weight: 700; line-height: 1.35">Expense Tracker · DevSecOps</h3>
+<div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px">
+<span style="padding: 2px 8px; border-radius: 4px; background: #f6e8ee; color: #7a2e4f; font-size: 13px">Side Projects</span>
+<a href="#" style="display: inline-flex; align-items: center; gap: 6px; min-height: 44px; font-size: 14px; text-decoration: none">放大檢視<svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7"></path><path d="M8 7h9v9"></path></svg></a>
+</div>
+</div>
+</article>
+<article style="border: 1px solid #e9e9e7; border-radius: 8px; overflow: hidden; display: flex; flex-direction: column">
+<div data-picture-slot="contain" style="width: 100%; aspect-ratio: 16 / 10; background: #f6f5f3; color: #6b6a66; display: flex; align-items: center; justify-content: center; font-size: 14px; border-bottom: 1px solid #e9e9e7">CourseMatch.svg</div>
+<div style="padding: 14px 16px 16px; display: flex; flex-direction: column; gap: 10px">
+<h3 style="margin: 0; font-size: 18px; font-weight: 700; line-height: 1.35">Course Match</h3>
+<div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px">
+<span style="padding: 2px 8px; border-radius: 4px; background: #f6e8ee; color: #7a2e4f; font-size: 13px">Side Projects</span>
+<a href="#" style="display: inline-flex; align-items: center; gap: 6px; min-height: 44px; font-size: 14px; text-decoration: none">放大檢視<svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7"></path><path d="M8 7h9v9"></path></svg></a>
+</div>
+</div>
+</article>
+</div>
+</section>
+
+<p style="margin: 40px 0 0; text-align: center; font-size: 14px; font-style: italic; color: #6b6a66">© 2026 吳承翰 Cheng-Han Wu. All rights reserved.</p>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":2700}}'>
+class Component extends DCLogic {
+renderVals() {
+return {};
+}
+}
+</script>
+</body>
+</html>

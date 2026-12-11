@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<title>專案與成效｜吳承翰</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@400;600;700&amp;family=Source+Serif+4:opsz,wght@8..60,400;8..60,600;8..60,700&amp;display=swap" rel="stylesheet">
+<style>
+html,body{margin:0}
+body{background:#ffffff}
+a{color:#37352f}a:hover{color:#000000}
+</style>
+</helmet>
+<div style="box-sizing: border-box; width: 100%; max-width: 1180px; margin: 0 auto; padding: 72px 32px 56px; font-family: 'Source Serif 4', 'Noto Serif TC', serif; color: #37352f">
+
+
+
+<nav aria-label="主選單" style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 32px; padding: 14px 24px; border: 1px solid #e9e9e7; border-radius: 10px">
+<a href="Home.dc.html" style="display: inline-flex; align-items: center; gap: 8px; min-height: 44px; font-size: 17px; text-decoration: none; border-bottom: 1px solid #d3d1cb"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11 12 4l9 7"></path><path d="M5 10v10h14V10"></path><path d="M10 20v-6h4v6"></path></svg>首頁</a>
+<a href="Experience.dc.html" aria-current="page" style="display: inline-flex; align-items: center; gap: 8px; min-height: 44px; font-size: 17px; text-decoration: none; border-bottom: 2px solid #37352f"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="7" width="18" height="13" rx="2"></rect><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path></svg>專案與成效</a>
+<a href="Notes.dc.html" style="display: inline-flex; align-items: center; gap: 8px; min-height: 44px; font-size: 17px; text-decoration: none; border-bottom: 1px solid #d3d1cb"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1"></rect><rect x="14" y="14" width="7" height="7" rx="1"></rect><path d="M10 6.5h4a3 3 0 0 1 3 3V14"></path></svg>架構筆記</a>
+</nav>
+
+<div style="display: flex; align-items: center; gap: 16px; margin-top: 56px; padding-bottom: 24px; border-bottom: 1px solid #e9e9e7"><div style="display: flex; color: #55534e"><svg aria-hidden="true" width="56" height="56" viewBox="0 0 24 24" fill="#55534e"><path d="M3 8a2 2 0 0 1 2-2h4V4.5A1.5 1.5 0 0 1 10.5 3h3A1.5 1.5 0 0 1 15 4.5V6h4a2 2 0 0 1 2 2v3H3z"></path><path d="M3 13h7v1.5h4V13h7v5a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path></svg></div>
+<h1 style="margin: 0; font-size: 44px; line-height: 1.2; font-weight: 700">專案與成效</h1></div>
+
+<section style="padding: 48px 0; border-bottom: 1px solid #ededeb">
+<h2 style="margin: 0 0 28px; font-size: 26px; font-weight: 700">精選專案</h2>
+<div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 24px">
+
+<article style="border: 1px solid #e9e9e7; border-radius: 8px; overflow: hidden; display: flex; flex-direction: column">
+<div style="height: 150px; background: #2f5d8a; color: #ffffff; display: flex; align-items: flex-end; padding: 18px; box-sizing: border-box; font-size: 22px; font-weight: 700">EKS Blue-Green Upgrade</div>
+<div style="padding: 16px 18px 20px; display: flex; flex-direction: column; gap: 10px">
+<p style="margin: 0; font-size: 15px; line-height: 1.7">建立新叢集與舊叢集並行，完成 4 座 EKS 1.32 → 1.35 零停機升級並保留完整 rollback 能力。</p>
+<div style="display: flex; flex-wrap: wrap; gap: 6px; font-size: 13px"><span style="padding: 2px 8px; border-radius: 4px; background: #e7f0f8; color: #1f4d7a">Kubernetes</span><span style="padding: 2px 8px; border-radius: 4px; background: #e8f1ec; color: #2b5c3f">Karpenter</span><span style="padding: 2px 8px; border-radius: 4px; background: #f1efe9; color: #5a5040">AL2023</span></div>
+</div>
+</article>
+
+<article style="border: 1px solid #e9e9e7; border-radius: 8px; overflow: hidden; display: flex; flex-direction: column">
+<div style="height: 150px; background: #37352f; color: #ffffff; display: flex; align-items: flex-end; padding: 18px; box-sizing: border-box; font-size: 22px; font-weight: 700">MLOps Platform on EKS</div>
+<div style="padding: 16px 18px 20px; display: flex; flex-direction: column; gap: 10px">
+<p style="margin: 0; font-size: 15px; line-height: 1.7">獨立以 Flyte、MLflow、Ray 建置平台，將 feature extraction 與訓練串成同一條 pipeline，模型通過評估才註冊。</p>
+<div style="display: flex; flex-wrap: wrap; gap: 6px; font-size: 13px"><span style="padding: 2px 8px; border-radius: 4px; background: #f6e8ee; color: #7a2e4f">MLOps</span><span style="padding: 2px 8px; border-radius: 4px; background: #e7f0f8; color: #1f4d7a">Ray</span><span style="padding: 2px 8px; border-radius: 4px; background: #f1efe9; color: #5a5040">Flyte</span></div>
+</div>
+</article>
+
+<article style="border: 1px solid #e9e9e7; border-radius: 8px; overflow: hidden; display: flex; flex-direction: column">
+<div style="height: 150px; background: #b4552d; color: #ffffff; display: flex; align-items: flex-end; padding: 18px; box-sizing: border-box; font-size: 22px; font-weight: 700">GitOps Model Release</div>
+<div style="padding: 16px 18px 20px; display: flex; flex-direction: column; gap: 10px">
+<p style="margin: 0; font-size: 15px; line-height: 1.7">以單一 GitOps 流程取代三種手動更新方式：MLflow 核准後更新 manifest repo，Argo CD 同步到 Ray Serve。</p>
+<div style="display: flex; flex-wrap: wrap; gap: 6px; font-size: 13px"><span style="padding: 2px 8px; border-radius: 4px; background: #f8ece0; color: #7a4416">ArgoCD</span><span style="padding: 2px 8px; border-radius: 4px; background: #f6e8ee; color: #7a2e4f">MLflow</span></div>
+</div>
+</article>
+
+<article style="border: 1px solid #e9e9e7; border-radius: 8px; overflow: hidden; display: flex; flex-direction: column">
+<div style="height: 150px; background: #3f6e52; color: #ffffff; display: flex; align-items: flex-end; padding: 18px; box-sizing: border-box; font-size: 22px; font-weight: 700">AWS Cost Optimization</div>
+<div style="padding: 16px 18px 20px; display: flex; flex-direction: column; gap: 10px">
+<p style="margin: 0; font-size: 15px; line-height: 1.7">S3 Gateway Endpoint 每月省約 NT$200,000；Intelligent-Tiering 與 Lifecycle Policy 降低約 58% 長期儲存成本。</p>
+<div style="display: flex; flex-wrap: wrap; gap: 6px; font-size: 13px"><span style="padding: 2px 8px; border-radius: 4px; background: #e8f1ec; color: #2b5c3f">FinOps</span><span style="padding: 2px 8px; border-radius: 4px; background: #e7f0f8; color: #1f4d7a">S3</span></div>
+</div>
+</article>
+
+<article style="border: 1px solid #e9e9e7; border-radius: 8px; overflow: hidden; display: flex; flex-direction: column">
+<div style="height: 150px; background: #6a4c93; color: #ffffff; display: flex; align-items: flex-end; padding: 18px; box-sizing: border-box; font-size: 22px; font-weight: 700">Pipeline Observability</div>
+<div style="padding: 16px 18px 20px; display: flex; flex-direction: column; gap: 10px">
+<p style="margin: 0; font-size: 15px; line-height: 1.7">為 MSK consumer 匯出每個 pod 的 throughput 與 latency 指標，在 Grafana 即時觀察跨公司、跨 topic 的 pipeline。</p>
+<div style="display: flex; flex-wrap: wrap; gap: 6px; font-size: 13px"><span style="padding: 2px 8px; border-radius: 4px; background: #f8ece0; color: #7a4416">Prometheus</span><span style="padding: 2px 8px; border-radius: 4px; background: #f1efe9; color: #5a5040">Kafka (MSK)</span></div>
+</div>
+</article>
+
+<article style="border: 1px solid #e9e9e7; border-radius: 8px; overflow: hidden; display: flex; flex-direction: column">
+<div style="height: 150px; background: #8a7a2f; color: #ffffff; display: flex; align-items: flex-end; padding: 18px; box-sizing: border-box; font-size: 22px; font-weight: 700">On-prem K8s for Data Science</div>
+<div style="padding: 16px 18px 20px; display: flex; flex-direction: column; gap: 10px">
+<p style="margin: 0; font-size: 15px; line-height: 1.7">在台達導入 6 節點 K8s 叢集，統一部署 Dagster、MLflow、GitLab 等基礎服務，CI/CD 省下約 90% 手動部署人力。</p>
+<div style="display: flex; flex-wrap: wrap; gap: 6px; font-size: 13px"><span style="padding: 2px 8px; border-radius: 4px; background: #e7f0f8; color: #1f4d7a">MicroK8s</span><span style="padding: 2px 8px; border-radius: 4px; background: #f8ece0; color: #7a4416">GitLab CI</span></div>
+</div>
+</article>
+
+</div>
+</section>
+
+<section style="padding: 48px 0; border-bottom: 1px solid #ededeb">
+<h2 style="margin: 0 0 28px; font-size: 26px; font-weight: 700">What I Do</h2>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 32px">
+<div style="display: flex; flex-direction: column; gap: 12px">
+<div style="width: 44px; height: 44px; border-radius: 8px; background: #37352f; color: #ffffff; display: flex; align-items: center; justify-content: center"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 18a4 4 0 0 1-.6-7.96A6 6 0 0 1 18 9a4.5 4.5 0 0 1-.5 9z"></path></svg></div>
+<h3 style="margin: 4px 0 0; padding-bottom: 10px; border-bottom: 1px solid #e9e9e7; font-size: 20px; font-weight: 700">Cloud Infrastructure</h3>
+<p style="margin: 0; font-size: 16px; line-height: 1.75">以 Terraform 設計 AWS 架構：多叢集 EKS、VPC Peering、ALB、VPN、Route53 與 PrivateLink，並把 staging / production 拆成獨立 VPC。</p>
+</div>
+<div style="display: flex; flex-direction: column; gap: 12px">
+<div style="width: 44px; height: 44px; border-radius: 8px; background: #37352f; color: #ffffff; display: flex; align-items: center; justify-content: center"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m12 2 9 5v10l-9 5-9-5V7z"></path><path d="m12 12 9-5"></path><path d="M12 12v10"></path><path d="M12 12 3 7"></path></svg></div>
+<h3 style="margin: 4px 0 0; padding-bottom: 10px; border-bottom: 1px solid #e9e9e7; font-size: 20px; font-weight: 700">Kubernetes Platform</h3>
+<p style="margin: 0; font-size: 16px; line-height: 1.75">維運 4 座 EKS 叢集，以 KEDA + Karpenter 依流量自動擴縮；以 blue-green 方式完成 1.32 → 1.35 零停機升級。</p>
+</div>
+<div style="display: flex; flex-direction: column; gap: 12px">
+<div style="width: 44px; height: 44px; border-radius: 8px; background: #37352f; color: #ffffff; display: flex; align-items: center; justify-content: center"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="6" cy="6" r="2.5"></circle><circle cx="6" cy="18" r="2.5"></circle><circle cx="18" cy="12" r="2.5"></circle><path d="M6 8.5v7"></path><path d="M8.5 6h3a4 4 0 0 1 4 4v-.5"></path></svg></div>
+<h3 style="margin: 4px 0 0; padding-bottom: 10px; border-bottom: 1px solid #e9e9e7; font-size: 20px; font-weight: 700">CI/CD &amp; GitOps</h3>
+<p style="margin: 0; font-size: 16px; line-height: 1.75">以 ArgoCD、GitHub Actions、GitLab CI 與 ECR 打造宣告式部署流程，讓前後端與 ML 工程師的服務自動上線到對應環境。</p>
+</div>
+<div style="display: flex; flex-direction: column; gap: 12px">
+<div style="width: 44px; height: 44px; border-radius: 8px; background: #37352f; color: #ffffff; display: flex; align-items: center; justify-content: center"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h4l3-8 4 16 3-8h4"></path></svg></div>
+<h3 style="margin: 4px 0 0; padding-bottom: 10px; border-bottom: 1px solid #e9e9e7; font-size: 20px; font-weight: 700">Observability &amp; MLOps</h3>
+<p style="margin: 0; font-size: 16px; line-height: 1.75">以 Prometheus、Grafana、Loki、CloudWatch 建置監控；以 Flyte、MLflow、Ray 建置從訓練到上線的 MLOps 平台。</p>
+</div>
+</div>
+</section>
+
+<section style="padding: 48px 0; border-bottom: 1px solid #ededeb">
+<h2 style="margin: 0 0 28px; font-size: 26px; font-weight: 700">Impact</h2>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 32px">
+<div style="padding-top: 16px; border-top: 2px solid #37352f">
+<p style="margin: 0; font-size: 34px; font-weight: 700; line-height: 1.2">NT$200K<span style="font-size: 18px; font-weight: 400; color: #6b6a66"> / 月</span></p>
+<p style="margin: 10px 0 0; font-size: 16px; line-height: 1.7">導入 S3 Gateway Endpoint，讓流量走 AWS 骨幹網路，省下 NAT Gateway 資料傳輸費。</p>
+</div>
+<div style="padding-top: 16px; border-top: 2px solid #37352f">
+<p style="margin: 0; font-size: 34px; font-weight: 700; line-height: 1.2">NT$40K<span style="font-size: 18px; font-weight: 400; color: #6b6a66"> / 月</span></p>
+<p style="margin: 10px 0 0; font-size: 16px; line-height: 1.7">KEDA + Karpenter 依 data pipeline 負載動態擴縮 consumer 與 GPU 算力。</p>
+</div>
+<div style="padding-top: 16px; border-top: 2px solid #37352f">
+<p style="margin: 0; font-size: 34px; font-weight: 700; line-height: 1.2">−58%</p>
+<p style="margin: 10px 0 0; font-size: 16px; line-height: 1.7">以 S3 Intelligent-Tiering 與 Lifecycle Policy 降低長期儲存成本。</p>
+</div>
+<div style="padding-top: 16px; border-top: 2px solid #37352f">
+<p style="margin: 0; font-size: 34px; font-weight: 700; line-height: 1.2">4 clusters</p>
+<p style="margin: 10px 0 0; font-size: 16px; line-height: 1.7">EKS 1.32 → 1.35 零停機升級，含 Karpenter、KEDA 相容性與 AL2 → AL2023 遷移。</p>
+</div>
+</div>
+</section>
+
+<p style="margin: 40px 0 0; text-align: center; font-size: 14px; font-style: italic; color: #6b6a66">© 2026 吳承翰 Cheng-Han Wu. All rights reserved.</p>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":2900}}'>
+class Component extends DCLogic {
+renderVals() {
+return {};
+}
+}
+</script>
+</body>
+</html>
