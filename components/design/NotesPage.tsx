@@ -1,0 +1,100 @@
+// 架構筆記 (design-src/artboards/Notes.dc.html): diagram card groups + viewer.
+
+import type { Tone } from "@/lib/content";
+import { ArrowUpRightIcon, DiagramLargeIcon } from "./Icons";
+import { Copyright, PageFrame, SiteNav, Tag } from "./SiteChrome";
+
+export interface DiagramCard {
+  id: string;
+  title: string;
+  file: string;
+  /** Image URL, or undefined while the SVG has not been added to public/diagrams. */
+  src?: string;
+}
+
+export interface NotesGroup {
+  title: string;
+  description: string;
+  count: number;
+  tone: Tone;
+  diagrams: DiagramCard[];
+}
+
+export interface NotesPageProps {
+  intro: string;
+  groups: NotesGroup[];
+  copyright: string;
+  /** The diagram open in the viewer, if any. */
+  openDiagram?: DiagramCard;
+  onOpen: (id: string) => void;
+  onClose: () => void;
+}
+
+export default function NotesPage({ intro, groups, copyright, openDiagram, onOpen, onClose }: NotesPageProps) {
+  return (
+    <PageFrame>
+      <SiteNav current="notes" />
+
+      <div className="notes-header__icon">
+        <DiagramLargeIcon />
+      </div>
+      <h1 className="page-title notes-header__title">架構筆記</h1>
+      <p className="notes-header__intro">{intro}</p>
+
+      {groups.map((group) => (
+        <section key={group.title} className="notes-group">
+          <div className="notes-group__head">
+            <h2 className="notes-group__title">{group.title}</h2>
+            <p className="notes-group__desc">
+              {group.description} · {group.count} 張
+            </p>
+          </div>
+          <div className="diagram-grid">
+            {group.diagrams.map((diagram) => (
+              <article key={diagram.id} className="diagram-card">
+                {diagram.src ? (
+                  // eslint-disable-next-line @next/next/no-img-element
+                  <img className="diagram-card__thumb" src={diagram.src} alt={diagram.title} loading="lazy" />
+                ) : (
+                  <div className="diagram-card__thumb diagram-card__thumb--placeholder">{diagram.file}</div>
+                )}
+                <div className="diagram-card__body">
+                  <h3 className="diagram-card__title">{diagram.title}</h3>
+                  <div className="diagram-card__foot">
+                    <Tag label={group.title} tone={group.tone} size="sm" />
+                    <button type="button" className="diagram-card__open" onClick={() => onOpen(diagram.id)}>
+                      放大檢視
+                      <ArrowUpRightIcon />
+                    </button>
+                  </div>
+                </div>
+              </article>
+            ))}
+          </div>
+        </section>
+      ))}
+
+      <Copyright text={copyright} />
+
+      {openDiagram && (
+        // Not drawn in design v1: plainest full-screen viewer. Scroll / pinch to zoom.
+        <div className="diagram-viewer" role="dialog" aria-modal="true" aria-label={openDiagram.title}>
+          <div className="diagram-viewer__bar">
+            <h2 className="diagram-viewer__title">{openDiagram.title}</h2>
+            <button type="button" className="diagram-viewer__close" onClick={onClose} autoFocus>
+              關閉
+            </button>
+          </div>
+          <div className="diagram-viewer__stage">
+            {openDiagram.src ? (
+              // eslint-disable-next-line @next/next/no-img-element
+              <img className="diagram-viewer__image" src={openDiagram.src} alt={openDiagram.title} />
+            ) : (
+              <p className="diagram-viewer__empty">圖檔尚未上傳：{openDiagram.file}</p>
+            )}
+          </div>
+        </div>
+      )}
+    </PageFrame>
+  );
+}
