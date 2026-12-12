@@ -9,6 +9,7 @@ import { useCallback, useEffect, useRef, useState, type PointerEvent as ReactPoi
 // - Drag (mouse or one finger): pan; two-finger pinch on touch screens: zoom
 // - Keys: + / - zoom, 0 fit to screen (left alone when ⌘/Ctrl/Alt is held: browser zoom)
 
+// Zoom-out floor; a diagram too large to fit at this scale may go down to its fit scale.
 const MIN_SCALE = 0.05;
 const MAX_SCALE = 8;
 const FIT_PADDING = 24;
@@ -39,6 +40,8 @@ export function useDiagramPanZoom(src: string) {
   const adjusted = useRef(false);
   const pointers = useRef(new Map<number, { x: number; y: number }>());
   const pinch = useRef<{ distance: number } | null>(null);
+  // Scale at which the whole diagram fits the stage, set by fit().
+  const fitScale = useRef(1);
 
   const pan = useCallback((dx: number, dy: number) => {
     adjusted.current = true;
@@ -50,7 +53,7 @@ export function useDiagramPanZoom(src: string) {
     adjusted.current = true;
     setView((current) => {
       if (!current) return current;
-      const scale = clamp(current.scale * factor, MIN_SCALE, MAX_SCALE);
+      const scale = clamp(current.scale * factor, Math.min(MIN_SCALE, fitScale.current), MAX_SCALE);
       const ratio = scale / current.scale;
       return { scale, x: px - (px - current.x) * ratio, y: py - (py - current.y) * ratio };
     });
@@ -71,11 +74,14 @@ export function useDiagramPanZoom(src: string) {
     adjusted.current = false;
     const width = image.naturalWidth;
     const height = image.naturalHeight;
-    const scale = clamp(
-      Math.min((stage.clientWidth - FIT_PADDING * 2) / width, (stage.clientHeight - FIT_PADDING * 2) / height, 1),
-      MIN_SCALE,
-      MAX_SCALE,
+    // Not clamped to MIN_SCALE: a wide diagram on a phone (AISystemDesign is
+    // 12151px) needs about 3% to fit, and anything larger crops it on open.
+    const scale = Math.min(
+      (stage.clientWidth - FIT_PADDING * 2) / width,
+      (stage.clientHeight - FIT_PADDING * 2) / height,
+      1,
     );
+    fitScale.current = scale;
     setView({ scale, x: (stage.clientWidth - width * scale) / 2, y: (stage.clientHeight - height * scale) / 2 });
   }, []);
 
