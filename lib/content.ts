@@ -113,118 +113,129 @@ export const skills: { title: string; body: string }[] = [
   { title: "Security", body: "ISO 27001 實務：IAM、MFA、最小權限、網路隔離、TLS" },
 ];
 
-export type ContactIcon = "github" | "linkedin" | "mail" | "file";
+export type ContactIcon = "github" | "linkedin" | "mail";
 
-// TODO: real GitHub / LinkedIn URLs and the résumé PDF (the design leaves them as "#").
+// TODO: real GitHub / LinkedIn URLs (the design leaves them as "#").
 export const contacts: { label: string; href: string; icon: ContactIcon }[] = [
   { label: "GitHub", href: "#", icon: "github" },
   { label: "LinkedIn", href: "#", icon: "linkedin" },
   { label: "r07725029@ntu.edu.tw", href: "mailto:r07725029@ntu.edu.tw", icon: "mail" },
-  { label: "Resume.pdf", href: "#", icon: "file" },
 ];
 
 export const copyright = "© 2026 吳承翰 Cheng-Han Wu. All rights reserved.";
 
 // ---------- Experience ----------
 
-export type BannerTone = "blue" | "ink" | "rust" | "green" | "purple" | "olive";
-
 export interface Project {
+  company: string;
   title: string;
-  banner: BannerTone;
+  // 專案內容
   description: string;
+  // 成效: a short headline (shown large) and one sentence.
+  outcome: { headline: string; body: string };
   tags: TagItem[];
 }
 
 export const projects: Project[] = [
   {
-    title: "EKS Blue-Green Upgrade",
-    banner: "blue",
-    description: "建立新叢集與舊叢集並行，完成 4 座 EKS 1.32 → 1.35 零停機升級並保留完整 rollback 能力。",
+    company: "Calyx",
+    title: "AWS 成本優化",
+    description:
+      "盤點 NAT Gateway 的資料傳輸費，導入 S3 Gateway Endpoint 讓流量走 AWS 骨幹網路；長期儲存改用 S3 Intelligent-Tiering 與 Lifecycle Policy。",
+    outcome: { headline: "NT$200K / 月", body: "省下 NAT Gateway 資料傳輸費，長期儲存成本再降約 58%。" },
+    tags: [
+      { label: "S3", tone: "blue" },
+      { label: "VPC Endpoint", tone: "blue" },
+    ],
+  },
+  {
+    company: "Calyx",
+    title: "Data Pipeline 自動擴縮",
+    description: "以 KEDA 依 MSK 的 workload 擴縮 pipeline consumer，搭配 Karpenter 讓 GPU 節點跟著流量動態增減。",
+    outcome: { headline: "NT$40,000 / 月", body: "GPU 算力依流量調整，避免資源閒置的浪費。" },
+    tags: [
+      { label: "KEDA", tone: "orange" },
+      { label: "Karpenter", tone: "green" },
+      { label: "Kafka (MSK)", tone: "neutral" },
+    ],
+  },
+  {
+    company: "Calyx",
+    title: "EKS Blue-Green 升級",
+    description: "新舊叢集並行建置，逐一處理 Karpenter、KEDA、EKS addons 的相容性，以及 AL2 → AL2023 AMI 遷移。",
+    outcome: { headline: "4 座叢集零停機", body: "EKS 1.32 → 1.35 升級完成，全程保留完整 rollback 能力。" },
     tags: [
       { label: "Kubernetes", tone: "blue" },
+      { label: "EKS", tone: "blue" },
       { label: "Karpenter", tone: "green" },
       { label: "AL2023", tone: "neutral" },
     ],
   },
   {
-    title: "MLOps Platform on EKS",
-    banner: "ink",
-    description: "獨立以 Flyte、MLflow、Ray 建置平台，將 feature extraction 與訓練串成同一條 pipeline，模型通過評估才註冊。",
+    company: "Calyx",
+    title: "MLOps 平台",
+    description:
+      "獨立以 Flyte、MLflow、Ray 建置平台：feature extraction 以 Ray 分散式運算後直接接續訓練，模型通過評估才註冊；MLflow 核准後經 GitOps 自動部署到 Ray Serve。",
+    outcome: {
+      headline: "訓練與上線全自動",
+      body: "不再需要人工盯 CloudWatch 的 consumer lag、手動觸發訓練；三種模型更新方式統一成一條 GitOps 流程，線上版本可在 Git 追蹤。",
+    },
     tags: [
-      { label: "MLOps", tone: "pink" },
-      { label: "Ray", tone: "blue" },
       { label: "Flyte", tone: "neutral" },
+      { label: "MLflow", tone: "pink" },
+      { label: "Ray", tone: "blue" },
+      { label: "ArgoCD", tone: "orange" },
     ],
   },
   {
-    title: "GitOps Model Release",
-    banner: "rust",
-    description: "以單一 GitOps 流程取代三種手動更新方式：MLflow 核准後更新 manifest repo，Argo CD 同步到 Ray Serve。",
+    company: "Calyx",
+    title: "AWS 基礎架構與資安",
+    description:
+      "以 Terraform 建構多叢集 EKS、VPC Peering、ALB、VPN、Route53 與 PrivateLink；將共用的 VPC 拆成 staging / production，EKS API endpoint 改為私有存取，以 PrivateLink 連線 MongoDB。",
+    outcome: { headline: "ISO 27001 合規", body: "降低攻擊面，落實 IAM MFA、最小權限、網路隔離與 TLS。" },
+    tags: [
+      { label: "Terraform", tone: "neutral" },
+      { label: "AWS VPC", tone: "blue" },
+      { label: "PrivateLink", tone: "blue" },
+      { label: "IAM", tone: "green" },
+    ],
+  },
+  {
+    company: "Calyx",
+    title: "GitOps CI/CD",
+    description: "以 ArgoCD、GitHub Actions 與 ECR 打造宣告式部署流程，跨多座 EKS 叢集自動部署。",
+    outcome: { headline: "部署全面自動化", body: "前後端與 ML 工程師的服務自動上線到對應環境，各角色專注在自己的開發。" },
     tags: [
       { label: "ArgoCD", tone: "orange" },
-      { label: "MLflow", tone: "pink" },
+      { label: "GitHub Actions", tone: "neutral" },
+      { label: "ECR", tone: "blue" },
     ],
   },
   {
-    title: "AWS Cost Optimization",
-    banner: "green",
-    description: "S3 Gateway Endpoint 每月省約 NT$200,000；Intelligent-Tiering 與 Lifecycle Policy 降低約 58% 長期儲存成本。",
-    tags: [
-      { label: "FinOps", tone: "green" },
-      { label: "S3", tone: "blue" },
-    ],
-  },
-  {
-    title: "Pipeline Observability",
-    banner: "purple",
-    description: "為 MSK consumer 匯出每個 pod 的 throughput 與 latency 指標，在 Grafana 即時觀察跨公司、跨 topic 的 pipeline。",
+    company: "Calyx",
+    title: "Pipeline 可觀測性",
+    description:
+      "以 Prometheus、Grafana、Loki、CloudWatch 建置監控與日誌系統，並為 MSK consumer 匯出每個 pod 的 throughput 與 latency 指標。",
+    outcome: { headline: "即時掌握 pipeline", body: "在 Grafana 上即時觀察跨公司、跨 topic 的處理量與延遲。" },
     tags: [
       { label: "Prometheus", tone: "orange" },
-      { label: "Kafka (MSK)", tone: "neutral" },
+      { label: "Grafana", tone: "orange" },
+      { label: "Loki", tone: "neutral" },
+      { label: "CloudWatch", tone: "blue" },
     ],
   },
   {
-    title: "On-prem K8s for Data Science",
-    banner: "olive",
-    description: "在台達導入 6 節點 K8s 叢集，統一部署 Dagster、MLflow、GitLab 等基礎服務，CI/CD 省下約 90% 手動部署人力。",
+    company: "台達電子",
+    title: "地端 K8s 平台與 CI/CD",
+    description:
+      "導入 6 節點 K8s 叢集統一管理實體與虛擬主機，以 Helm 部署 Dagster、MLflow、GitLab 等基礎服務，並為每個專案建置 GitLab CI/CD。",
+    outcome: { headline: "部署人力 −90%", body: "省下手動部署到各環境所需的人力與時間，資料科學家可直接使用基礎服務。" },
     tags: [
       { label: "MicroK8s", tone: "blue" },
+      { label: "Helm", tone: "neutral" },
       { label: "GitLab CI", tone: "orange" },
     ],
   },
-];
-
-export type ServiceIcon = "cloud" | "cube" | "branch" | "pulse";
-
-export const services: { icon: ServiceIcon; title: string; body: string }[] = [
-  {
-    icon: "cloud",
-    title: "Cloud Infrastructure",
-    body: "以 Terraform 設計 AWS 架構：多叢集 EKS、VPC Peering、ALB、VPN、Route53 與 PrivateLink，並把 staging / production 拆成獨立 VPC。",
-  },
-  {
-    icon: "cube",
-    title: "Kubernetes Platform",
-    body: "維運 4 座 EKS 叢集，以 KEDA + Karpenter 依流量自動擴縮；以 blue-green 方式完成 1.32 → 1.35 零停機升級。",
-  },
-  {
-    icon: "branch",
-    title: "CI/CD & GitOps",
-    body: "以 ArgoCD、GitHub Actions、GitLab CI 與 ECR 打造宣告式部署流程，讓前後端與 ML 工程師的服務自動上線到對應環境。",
-  },
-  {
-    icon: "pulse",
-    title: "Observability & MLOps",
-    body: "以 Prometheus、Grafana、Loki、CloudWatch 建置監控；以 Flyte、MLflow、Ray 建置從訓練到上線的 MLOps 平台。",
-  },
-];
-
-export const impacts: { value: string; unit?: string; body: string }[] = [
-  { value: "NT$200K", unit: " / 月", body: "導入 S3 Gateway Endpoint，讓流量走 AWS 骨幹網路，省下 NAT Gateway 資料傳輸費。" },
-  { value: "NT$40K", unit: " / 月", body: "KEDA + Karpenter 依 data pipeline 負載動態擴縮 consumer 與 GPU 算力。" },
-  { value: "−58%", body: "以 S3 Intelligent-Tiering 與 Lifecycle Policy 降低長期儲存成本。" },
-  { value: "4 clusters", body: "EKS 1.32 → 1.35 零停機升級，含 Karpenter、KEDA 相容性與 AL2 → AL2023 遷移。" },
 ];
 
 // ---------- Notes ----------

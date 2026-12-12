@@ -1,24 +1,16 @@
-// 工作專案與成效 (design-src/artboards/Experience.dc.html): 精選專案, What I Do, Impact.
+// 工作專案與成效 (design-src/artboards/Experience.dc.html): one grid of project
+// cards, each with 專案內容, a 成效 box and tech tags.
 
-import type { Project, ServiceIcon } from "@/lib/content";
-import { BranchIcon, BriefcaseFilledIcon, CloudIcon, CubeIcon, PulseIcon } from "./Icons";
+import type { Project } from "@/lib/content";
+import { BriefcaseFilledIcon } from "./Icons";
 import { Copyright, PageFrame, SiteNav, Tag } from "./SiteChrome";
-
-const SERVICE_ICONS: Record<ServiceIcon, () => React.JSX.Element> = {
-  cloud: CloudIcon,
-  cube: CubeIcon,
-  branch: BranchIcon,
-  pulse: PulseIcon,
-};
 
 export interface ExperiencePageProps {
   projects: Project[];
-  services: { icon: ServiceIcon; title: string; body: string }[];
-  impacts: { value: string; unit?: string; body: string }[];
   copyright: string;
 }
 
-export default function ExperiencePage({ projects, services, impacts, copyright }: ExperiencePageProps) {
+export default function ExperiencePage({ projects, copyright }: ExperiencePageProps) {
   return (
     <PageFrame>
       <SiteNav current="experience" />
@@ -31,53 +23,28 @@ export default function ExperiencePage({ projects, services, impacts, copyright 
       </header>
 
       <section className="exp-section">
-        <h2 className="exp-section__title">精選專案</h2>
         <div className="project-grid">
           {projects.map((project) => (
             <article key={project.title} className="project-card">
-              <div className={`project-card__banner project-card__banner--${project.banner}`}>{project.title}</div>
-              <div className="project-card__body">
+              <div className="project-card__head">
+                <p className="project-card__company">{project.company}</p>
+                <h2 className="project-card__title">{project.title}</h2>
+              </div>
+              <div className="project-card__content">
+                <h3 className="project-card__label">專案內容</h3>
                 <p className="project-card__desc">{project.description}</p>
-                <div className="tag-row">
-                  {project.tags.map((tag) => (
-                    <Tag key={tag.label} label={tag.label} tone={tag.tone} size="sm" />
-                  ))}
-                </div>
+              </div>
+              <div className="project-card__outcome">
+                <h3 className="project-card__label">成效</h3>
+                <p className="project-card__headline">{project.outcome.headline}</p>
+                <p className="project-card__outcome-body">{project.outcome.body}</p>
+              </div>
+              <div className="tag-row">
+                {project.tags.map((tag) => (
+                  <Tag key={tag.label} label={tag.label} tone={tag.tone} size="sm" />
+                ))}
               </div>
             </article>
-          ))}
-        </div>
-      </section>
-
-      <section className="exp-section">
-        <h2 className="exp-section__title">What I Do</h2>
-        <div className="exp-columns">
-          {services.map((service) => {
-            const Icon = SERVICE_ICONS[service.icon];
-            return (
-              <div key={service.title} className="service">
-                <div className="service__icon">
-                  <Icon />
-                </div>
-                <h3 className="service__title">{service.title}</h3>
-                <p className="service__body">{service.body}</p>
-              </div>
-            );
-          })}
-        </div>
-      </section>
-
-      <section className="exp-section">
-        <h2 className="exp-section__title">Impact</h2>
-        <div className="exp-columns">
-          {impacts.map((impact) => (
-            <div key={impact.value} className="impact">
-              <p className="impact__value">
-                {impact.value}
-                {impact.unit && <span className="impact__unit">{impact.unit}</span>}
-              </p>
-              <p className="impact__body">{impact.body}</p>
-            </div>
           ))}
         </div>
       </section>

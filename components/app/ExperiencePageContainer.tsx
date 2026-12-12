@@ -1,6 +1,6 @@
 import ExperiencePage from "@/components/design/ExperiencePage";
-import { copyright, impacts, projects, services } from "@/lib/content";
+import { copyright, projects } from "@/lib/content";
 
 export default function ExperiencePageContainer() {
-  return <ExperiencePage projects={projects} services={services} impacts={impacts} copyright={copyright} />;
+  return <ExperiencePage projects={projects} copyright={copyright} />;
 }
