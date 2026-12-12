@@ -1,4 +1,5 @@
-// 架構筆記 (design-src/artboards/Notes.dc.html): diagram card groups + viewer.
+// 系統設計筆記 (design-src/artboards/Notes.dc.html): diagram card groups, and the
+// viewer (design-src/artboards/NotesViewer.dc.html).
 
 import type { HTMLAttributes, ReactNode, Ref } from "react";
 import type { Tone } from "@/lib/content";
@@ -53,8 +54,8 @@ export interface DiagramStageProps {
   onFit: () => void;
 }
 
-// Not drawn in design v1: pan & zoom surface plus a floating zoom toolbar,
-// bottom-left like Excalidraw's. State and gestures live in useDiagramPanZoom.
+// Pan & zoom surface plus the zoom toolbar (− / percent = fit / +), bottom-left.
+// Drag, wheel and pinch are code-only; state and gestures live in useDiagramPanZoom.
 export function DiagramStage({
   src,
   alt,
@@ -115,10 +116,12 @@ export default function NotesPage({
     <PageFrame>
       <SiteNav current="notes" />
 
-      <div className="notes-header__icon">
-        <DiagramLargeIcon />
-      </div>
-      <h1 className="page-title notes-header__title">架構筆記</h1>
+      <header className="notes-header">
+        <div className="notes-header__icon">
+          <DiagramLargeIcon />
+        </div>
+        <h1 className="page-title">系統設計筆記</h1>
+      </header>
       <p className="notes-header__intro">{intro}</p>
 
       {groups.map((group) => (
@@ -162,7 +165,8 @@ export default function NotesPage({
       <Copyright text={copyright} />
 
       {openDiagram && (
-        // Not drawn in design v1: full-screen viewer with Excalidraw-style pan & zoom.
+        // Full-screen viewer. The image alt stays the diagram title (the design's
+        // 「Kafka 架構筆記」 uses the old page name).
         <div className="diagram-viewer" role="dialog" aria-modal="true" aria-label={openDiagram.title}>
           <div className="diagram-viewer__bar">
             <h2 className="diagram-viewer__title">{openDiagram.title}</h2>

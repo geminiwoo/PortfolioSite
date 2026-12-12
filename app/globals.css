@@ -1,4 +1,4 @@
-/* Styles transcribed from design-src/artboards/*.dc.html (design v1). */
+/* Styles transcribed from design-src/artboards/*.dc.html (design v2). */
 
 /* ===== Tokens ===== */
 :root {
@@ -13,6 +13,7 @@
   --link-underline: #d3d1cb;
   --placeholder-bg: #f1f0ee;
   --thumb-bg: #f6f5f3;
+  --viewer-stage: #f4f3f1;
   --bg: #ffffff;
 
   --tag-blue-bg: #e7f0f8;    --tag-blue-text: #1f4d7a;
@@ -381,12 +382,22 @@ a:hover {
 }
 
 /* ===== Page: Notes ===== */
-.notes-header__icon {
+.notes-header {
+  display: flex;
+  align-items: center;
+  gap: 16px;
   margin-top: 56px;
+}
+.notes-header__icon {
+  display: flex;
   color: var(--muted-dark);
 }
-.notes-header__title {
-  margin-top: 12px;
+/* Code-only: at 44px the six-character title next to the icon breaks onto a
+   second line on phones. Not drawn in the design (1440px artboards only). */
+@media (max-width: 639px) {
+  .notes-header .page-title {
+    font-size: 36px;
+  }
 }
 .notes-header__intro {
   margin: 14px 0 0;
@@ -484,7 +495,7 @@ a:hover {
   color: var(--text-strong);
 }
 
-/* Viewer: not drawn in design v1. */
+/* Viewer (NotesViewer.dc.html). Pan & zoom gestures are code-only. */
 .diagram-viewer {
   position: fixed;
   inset: 0;
@@ -526,7 +537,7 @@ a:hover {
   min-height: 0;
   display: flex;
   overflow: hidden;
-  background: var(--thumb-bg);
+  background: var(--viewer-stage);
 }
 /* Pan & zoom surface: the image is placed by transform from its top-left corner. */
 .diagram-panzoom {
