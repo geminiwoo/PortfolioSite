@@ -20,10 +20,10 @@ variable "github_repo_subject" {
     The owner/name portion of GitHub's OIDC subject claim, including the
     embedded numeric ids. Read it once the repo exists with:
       gh api repos/OWNER/NAME/actions/oidc/customization/sub --jq .sub_claim_prefix
-    Left null, the deploy role is not created (first apply, before the repo exists).
+    Null skips the deploy role (the first apply ran before the repo existed).
   EOT
   type        = string
-  default     = null
+  default     = "geminiwoo@66002117/PortfolioSite@1493549930"
 
   validation {
     condition     = var.github_repo_subject == null || can(regex("^[^/]+@[0-9]+/[^/]+@[0-9]+$", var.github_repo_subject))
