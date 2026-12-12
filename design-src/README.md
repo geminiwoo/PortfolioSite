@@ -1,6 +1,6 @@
 # PortfolioSite — design source
 
-Exported from the Claude Design canvas "吳承翰 個人網站" on 2026-12-12 (design v6).
+Exported from the Claude Design canvas "吳承翰 個人網站" on 2026-12-12 (design v7).
 
 ## Structure
 - `canvas.json` — canvas index: pages (artboards), frame sizes, order.
@@ -14,7 +14,7 @@ Exported from the Claude Design canvas "吳承翰 個人網站" on 2026-12-12 (d
 | Design file | Preview | Route | Sections |
 |---|---|---|---|
 | Home.dc.html | index.html | `/` | Nav · Hero (photo, name, role tags incl. MLOps, two-paragraph intro, 閱讀完整自傳 toggle) · 工作經歷 · 技能 · Links row · Footer |
-| Experience.dc.html | experience.html | `/experience` | Nav · 工作專案與成效 header (icon and title on one line) · 精選專案 cards · What I Do · Impact · Footer |
+| Experience.dc.html | experience.html | `/experience` | Nav · 工作專案與成效 header (icon and title on one line) · 8 project cards (replaces 精選專案, What I Do and Impact) · Footer |
 | Notes.dc.html | notes.html | `/notes` | Nav · 系統設計筆記 header (icon and title on one line) · diagram card groups · Footer |
 | NotesViewer.dc.html | notes-viewer.html | overlay on `/notes` | Full-screen diagram viewer: title bar with 關閉, grey stage, diagram centred, zoom toolbar bottom-left (− / percent = fit / +) |
 | SideProjects.dc.html | side-projects.html | `/side-projects` (new) | Nav · Side Projects header (subtitle: 工作之外自己動手做的專案，每個都有線上展示可以直接試用。) · 3 project cards · Footer |
@@ -43,6 +43,24 @@ Card: screenshot (16:10, cover, anchored top-left) linking to the demo in a new 
 
 - 技能 table: Dagster removed from Data & MLOps (now Kafka (MSK) · Flyte · MLflow · Ray). Dagster still appears in the 台達 work-history bullet (Home) and the On-prem K8s project card (工作專案與成效); those were not changed in this update.
 
+## 工作專案與成效 (v7)
+The page is now one grid of 8 project cards, 2 per row on desktop (`repeat(auto-fill, minmax(min(100%, 440px), 1fr))`), 1 per row on phones. The old 精選專案 (coloured covers), What I Do and Impact sections are removed.
+
+Card, top to bottom: company (Calyx / 台達電子, small muted) · title · 專案內容 (label + paragraph) · 成效 box (grey `#f4f3f1`, label + large green `#2b5c3f` headline + one sentence) · tech tags pinned to the bottom.
+
+| # | Company | Title | 成效 headline | Tags |
+|---|---|---|---|---|
+| 1 | Calyx | AWS 成本優化 | NT$200K / 月 | S3 · VPC Endpoint |
+| 2 | Calyx | Data Pipeline 自動擴縮 | NT$40,000 / 月 | KEDA · Karpenter · Kafka (MSK) |
+| 3 | Calyx | EKS Blue-Green 升級 | 4 座叢集零停機 | Kubernetes · EKS · Karpenter · AL2023 |
+| 4 | Calyx | MLOps 平台 | 訓練與上線全自動 | Flyte · MLflow · Ray · ArgoCD |
+| 5 | Calyx | AWS 基礎架構與資安 | ISO 27001 合規 | Terraform · AWS VPC · PrivateLink · IAM |
+| 6 | Calyx | GitOps CI/CD | 部署全面自動化 | ArgoCD · GitHub Actions · ECR |
+| 7 | Calyx | Pipeline 可觀測性 | 即時掌握 pipeline | Prometheus · Grafana · Loki · CloudWatch |
+| 8 | 台達電子 | 地端 K8s 平台與 CI/CD | 部署人力 −90% | MicroK8s · Helm · GitLab CI |
+
+Full copy is in `artboards/Experience.dc.html`; the `$` in the headlines is written as `&#36;` there.
+
 ## Design tokens
 - Fonts: `Source Serif 4` (Latin) + `Noto Serif TC` (Chinese), Google Fonts.
 - Text `#37352f`, muted `#6b6a66`, borders `#e9e9e7` / `#ededeb`, button border `#e0dfdc`, viewer stage `#f4f3f1`, radius 6–10px.
@@ -52,4 +70,4 @@ Card: screenshot (16:10, cover, anchored top-left) linking to the demo in a new 
 
 ## Placeholders
 - `data-placeholder` (`data-picture-slot` in the .dc.html): profile photo and diagram thumbnails.
-- Links with `href="#"`: GitHub and LinkedIn (Home links row), résumé PDF.
+- Links with `href="#"`: GitHub and LinkedIn (Home links row). The résumé PDF button is removed from the Home links row.
