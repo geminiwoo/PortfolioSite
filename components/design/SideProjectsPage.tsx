@@ -1,8 +1,9 @@
 // Side Projects (design-src/artboards/SideProjects.dc.html): project cards with a
-// screenshot and Demo / GitHub / 架構圖 buttons.
+// screenshot and Demo / 架構圖 buttons; 架構圖 opens the diagram viewer over the
+// page (SideProjectsViewer*.dc.html).
 
-import Link from "next/link";
-import { ArrowUpRightIcon, DiagramIcon, GithubIcon, TerminalLargeIcon } from "./Icons";
+import { ArrowUpRightIcon, DiagramIcon, TerminalLargeIcon } from "./Icons";
+import DiagramViewer, { type DiagramViewerProps, type ViewerDiagram } from "./DiagramViewer";
 import { Copyright, PageFrame, SiteNav } from "./SiteChrome";
 
 export interface SideProjectCard {
@@ -14,19 +15,30 @@ export interface SideProjectCard {
   /** Screenshot URL, or undefined while it has not been added to public/. */
   screenshotSrc?: string;
   screenshotAlt: string;
-  /** The GitHub button only renders when set. */
-  githubUrl?: string;
-  /** Where 架構圖 goes (the diagram in the /notes viewer); no button when unset. */
-  diagramHref?: string;
+  /** The architecture diagram 架構圖 opens; no button when unset. */
+  diagram?: ViewerDiagram;
 }
 
 export interface SideProjectsPageProps {
   intro: string;
   projects: SideProjectCard[];
   copyright: string;
+  /** The diagram open in the viewer, if any. */
+  openDiagram?: ViewerDiagram;
+  onOpenDiagram: (id: string) => void;
+  onCloseDiagram: () => void;
+  renderDiagram: DiagramViewerProps["renderDiagram"];
 }
 
-export default function SideProjectsPage({ intro, projects, copyright }: SideProjectsPageProps) {
+export default function SideProjectsPage({
+  intro,
+  projects,
+  copyright,
+  openDiagram,
+  onOpenDiagram,
+  onCloseDiagram,
+  renderDiagram,
+}: SideProjectsPageProps) {
   return (
     <PageFrame>
       <SiteNav current="side-projects" />
@@ -41,50 +53,56 @@ export default function SideProjectsPage({ intro, projects, copyright }: SidePro
 
       <section className="sp-section">
         <div className="sp-grid">
-          {projects.map((project) => (
-            <article key={project.title} className="sp-card">
-              <a className="sp-card__shot-link" href={project.demoUrl} target="_blank" rel="noopener">
-                {project.screenshotSrc ? (
-                  // eslint-disable-next-line @next/next/no-img-element
-                  <img
-                    className="sp-card__shot"
-                    src={project.screenshotSrc}
-                    alt={project.screenshotAlt}
-                    loading="lazy"
-                  />
-                ) : (
-                  <div className="sp-card__shot" role="img" aria-label={project.screenshotAlt} />
-                )}
-              </a>
-              <div className="sp-card__body">
-                <h2 className="sp-card__title">{project.title}</h2>
-                <p className="sp-card__desc">{project.description}</p>
-                <p className="sp-card__host">{project.demoHost}</p>
-                <div className="sp-card__actions">
-                  <a className="sp-card__button" href={project.demoUrl} target="_blank" rel="noopener">
-                    <ArrowUpRightIcon size={16} width={1.8} />
-                    Demo
-                  </a>
-                  {project.githubUrl && (
-                    <a className="sp-card__button" href={project.githubUrl} target="_blank" rel="noopener">
-                      <GithubIcon />
-                      GitHub
+          {projects.map((project) => {
+            const diagram = project.diagram;
+            return (
+              <article key={project.title} className="sp-card">
+                <a className="sp-card__shot-link" href={project.demoUrl} target="_blank" rel="noopener">
+                  {project.screenshotSrc ? (
+                    // eslint-disable-next-line @next/next/no-img-element
+                    <img
+                      className="sp-card__shot"
+                      src={project.screenshotSrc}
+                      alt={project.screenshotAlt}
+                      loading="lazy"
+                    />
+                  ) : (
+                    <div className="sp-card__shot" role="img" aria-label={project.screenshotAlt} />
+                  )}
+                </a>
+                <div className="sp-card__body">
+                  <h2 className="sp-card__title">{project.title}</h2>
+                  <p className="sp-card__desc">{project.description}</p>
+                  <p className="sp-card__host">{project.demoHost}</p>
+                  <div className="sp-card__actions">
+                    <a className="sp-card__button" href={project.demoUrl} target="_blank" rel="noopener">
+                      <ArrowUpRightIcon size={16} width={1.8} />
+                      Demo
                     </a>
-                  )}
-                  {project.diagramHref && (
-                    <Link className="sp-card__button" href={project.diagramHref}>
-                      <DiagramIcon size={16} />
-                      架構圖
-                    </Link>
-                  )}
+                    {diagram && (
+                      <button
+                        type="button"
+                        className="sp-card__button"
+                        aria-label={`架構圖：${diagram.title}`}
+                        onClick={() => onOpenDiagram(diagram.id)}
+                      >
+                        <DiagramIcon size={16} />
+                        架構圖
+                      </button>
+                    )}
+                  </div>
                 </div>
-              </div>
-            </article>
-          ))}
+              </article>
+            );
+          })}
         </div>
       </section>
 
       <Copyright text={copyright} />
+
+      {openDiagram && (
+        <DiagramViewer diagram={openDiagram} onClose={onCloseDiagram} renderDiagram={renderDiagram} />
+      )}
     </PageFrame>
   );
 }

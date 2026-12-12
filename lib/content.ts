@@ -274,7 +274,7 @@ export const diagramGroups: DiagramGroup[] = [
 
 // ---------- Side Projects ----------
 
-export const sideProjectsIntro = "工作之外自己動手做的專案，附上原始碼與線上展示。";
+export const sideProjectsIntro = "工作之外自己動手做的專案，每個都有線上展示可以直接試用。";
 
 export interface SideProject {
   title: string;
@@ -282,10 +282,9 @@ export interface SideProject {
   demoUrl: string;
   // Screenshot in public/side-projects/ (WebP, converted from design-src/assets/).
   screenshot: { file: string; alt: string };
-  // Repository URL; the GitHub button is hidden until it is set.
-  githubUrl?: string;
-  // Architecture diagram in public/diagrams/ (one of diagramGroups' files); the
-  // 架構圖 button opens it in the /notes viewer.
+  // Architecture diagram in public/diagrams/ (one of diagramGroups' files, which
+  // gives the viewer its title); the 架構圖 button opens it in the viewer on
+  // /side-projects.
   diagram?: string;
 }
 
@@ -309,5 +308,6 @@ export const sideProjects: SideProject[] = [
     description: "個人的任務排程與專案管理工具，用甘特圖檢視未來三週的專案、任務與週期性任務。",
     demoUrl: "https://pm.shunikit.com/",
     screenshot: { file: "task-management.webp", alt: "Task Management 甘特圖：未來三週的專案與任務" },
+    diagram: "AISystemDesign.svg",
   },
 ];

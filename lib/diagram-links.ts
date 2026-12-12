@@ -1,9 +1,6 @@
-// A diagram's address on /notes: /notes#<file name without .svg> opens it in the viewer.
+// A diagram's address in a page's viewer: #<file name without .svg> opens it
+// (/notes#CourseMatch, /side-projects#CourseMatch).
 
 export function diagramSlug(file: string): string {
   return file.replace(/\.svg$/, "");
-}
-
-export function diagramHref(file: string): string {
-  return `/notes#${encodeURIComponent(diagramSlug(file))}`;
 }

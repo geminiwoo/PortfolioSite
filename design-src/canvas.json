@@ -2,6 +2,33 @@
   "v": 3,
   "attachments": {},
   "boards": {
+    "SideProjectsViewer-CourseMatch.dc.html": {
+      "expand": "fill",
+      "h": 900,
+      "is_interactive": true,
+      "title": "Side Projects · 架構圖檢視（Course Match）",
+      "w": 1440,
+      "x": 9120,
+      "y": 0
+    },
+    "SideProjectsViewer-ExpenseTracker.dc.html": {
+      "expand": "fill",
+      "h": 900,
+      "is_interactive": true,
+      "title": "Side Projects · 架構圖檢視（Expense Tracker）",
+      "w": 1440,
+      "x": 10640,
+      "y": 0
+    },
+    "SideProjectsViewer.dc.html": {
+      "expand": "fill",
+      "h": 900,
+      "is_interactive": true,
+      "title": "Side Projects · 架構圖檢視",
+      "w": 1440,
+      "x": 7600,
+      "y": 0
+    },
     "Experience.dc.html": {
       "expand": "fill",
       "h": 2900,
@@ -59,6 +86,9 @@
   },
   "notes": {},
   "order": [
+    "SideProjectsViewer-CourseMatch.dc.html",
+    "SideProjectsViewer-ExpenseTracker.dc.html",
+    "SideProjectsViewer.dc.html",
     "NotesViewer.dc.html",
     "Home.dc.html",
     "Experience.dc.html",

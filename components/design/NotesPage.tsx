@@ -1,17 +1,12 @@
 // 系統設計筆記 (design-src/artboards/Notes.dc.html): diagram card groups, and the
-// viewer (design-src/artboards/NotesViewer.dc.html).
+// viewer (DiagramViewer) over them.
 
-import type { HTMLAttributes, ReactNode, Ref } from "react";
 import type { Tone } from "@/lib/content";
+import DiagramViewer, { type DiagramViewerProps, type ViewerDiagram } from "./DiagramViewer";
 import { ArrowUpRightIcon, DiagramLargeIcon } from "./Icons";
 import { Copyright, PageFrame, SiteNav, Tag } from "./SiteChrome";
 
-export interface DiagramCard {
-  id: string;
-  title: string;
-  file: string;
-  /** Full SVG for the viewer, or undefined while it has not been added to public/diagrams. */
-  src?: string;
+export interface DiagramCard extends ViewerDiagram {
   /** Small WebP for the card; falls back to the full SVG when missing. */
   thumbSrc?: string;
 }
@@ -32,75 +27,7 @@ export interface NotesPageProps {
   openDiagram?: DiagramCard;
   onOpen: (id: string) => void;
   onClose: () => void;
-  /** Draws the open diagram (pan & zoom lives in the app layer). */
-  renderDiagram: (diagram: DiagramCard & { src: string }) => ReactNode;
-}
-
-export interface DiagramStageProps {
-  src: string;
-  alt: string;
-  stageRef: Ref<HTMLDivElement>;
-  imageRef: Ref<HTMLImageElement>;
-  /** CSS transform placing the image; undefined until it has been fitted. */
-  transform?: string;
-  pointerHandlers: Pick<
-    HTMLAttributes<HTMLDivElement>,
-    "onPointerDown" | "onPointerMove" | "onPointerUp" | "onPointerCancel"
-  >;
-  onImageLoad: () => void;
-  zoomPercent: number;
-  onZoomIn: () => void;
-  onZoomOut: () => void;
-  onFit: () => void;
-}
-
-// Pan & zoom surface plus the zoom toolbar (− / percent = fit / +), bottom-left.
-// Drag, wheel and pinch are code-only; state and gestures live in useDiagramPanZoom.
-export function DiagramStage({
-  src,
-  alt,
-  stageRef,
-  imageRef,
-  transform,
-  pointerHandlers,
-  onImageLoad,
-  zoomPercent,
-  onZoomIn,
-  onZoomOut,
-  onFit,
-}: DiagramStageProps) {
-  return (
-    <>
-      <div ref={stageRef} className="diagram-panzoom" {...pointerHandlers}>
-        {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img
-          ref={imageRef}
-          className="diagram-panzoom__image"
-          src={src}
-          alt={alt}
-          draggable={false}
-          onLoad={onImageLoad}
-          style={transform ? { transform } : { visibility: "hidden" }}
-        />
-      </div>
-      <div className="zoom-controls" role="toolbar" aria-label="縮放">
-        <button type="button" className="zoom-controls__button" onClick={onZoomOut} aria-label="縮小">
-          −
-        </button>
-        <button
-          type="button"
-          className="zoom-controls__button zoom-controls__value"
-          onClick={onFit}
-          title="符合畫面（0）"
-        >
-          {zoomPercent}%
-        </button>
-        <button type="button" className="zoom-controls__button" onClick={onZoomIn} aria-label="放大">
-          +
-        </button>
-      </div>
-    </>
-  );
+  renderDiagram: DiagramViewerProps["renderDiagram"];
 }
 
 export default function NotesPage({
@@ -164,25 +91,7 @@ export default function NotesPage({
 
       <Copyright text={copyright} />
 
-      {openDiagram && (
-        // Full-screen viewer. The image alt stays the diagram title (the design's
-        // 「Kafka 架構筆記」 uses the old page name).
-        <div className="diagram-viewer" role="dialog" aria-modal="true" aria-label={openDiagram.title}>
-          <div className="diagram-viewer__bar">
-            <h2 className="diagram-viewer__title">{openDiagram.title}</h2>
-            <button type="button" className="diagram-viewer__close" onClick={onClose} autoFocus>
-              關閉
-            </button>
-          </div>
-          <div className="diagram-viewer__stage">
-            {openDiagram.src ? (
-              renderDiagram({ ...openDiagram, src: openDiagram.src })
-            ) : (
-              <p className="diagram-viewer__empty">圖檔尚未上傳：{openDiagram.file}</p>
-            )}
-          </div>
-        </div>
-      )}
+      {openDiagram && <DiagramViewer diagram={openDiagram} onClose={onClose} renderDiagram={renderDiagram} />}
     </PageFrame>
   );
 }
