@@ -9,6 +9,11 @@
 html,body{margin:0}
 body{background:#ffffff}
 a{color:#37352f}a:hover{color:#000000}
+.bio summary{list-style:none;cursor:pointer}
+.bio summary::-webkit-details-marker{display:none}
+.bio[open] .bio-chev{transform:rotate(180deg)}
+.bio[open] .bio-more{display:none}
+.bio:not([open]) .bio-less{display:none}
 </style>
 </head>
 <body>
@@ -23,14 +28,24 @@ a{color:#37352f}a:hover{color:#000000}
 </nav>
 
 <section style="display: flex; flex-wrap: wrap; gap: 40px; margin-top: 56px; padding-bottom: 56px; border-bottom: 1px solid #ededeb">
-<div data-placeholder style="flex: 0 0 260px; width: 260px; aspect-ratio: 3 / 4; background: #f1f0ee; color: #6b6a66; display: flex; align-items: center; justify-content: center; font-size: 15px">個人照片</div>
+<div data-placeholder style="flex: 0 0 260px; align-self: flex-start; width: 260px; aspect-ratio: 3 / 4; background: #f1f0ee; color: #6b6a66; display: flex; align-items: center; justify-content: center; font-size: 15px">個人照片</div>
 
 <div style="flex: 1 1 380px; min-width: 0; display: flex; flex-direction: column">
 <h2 style="margin: 8px 0 10px; font-size: 34px; line-height: 1.25; font-weight: 700">吳承翰 <span style="font-weight: 400; color: #6b6a66; font-size: 24px">Cheng-Han Wu</span></h2>
-<div style="display: flex; flex-wrap: wrap; gap: 8px; padding-bottom: 14px; border-bottom: 1px solid #e9e9e7; font-size: 14px"><span style="padding: 3px 10px; border-radius: 4px; background: #e7f0f8; color: #1f4d7a">DevOps Engineer</span><span style="padding: 3px 10px; border-radius: 4px; background: #e8f1ec; color: #2b5c3f">Platform Engineer</span><span style="padding: 3px 10px; border-radius: 4px; background: #f1efe9; color: #5a5040">Kubernetes</span><span style="padding: 3px 10px; border-radius: 4px; background: #f8ece0; color: #7a4416">AWS</span></div>
-<p style="margin: 24px 0 8px; font-size: 18px; line-height: 1.7">嗨，我是承翰。</p>
-<p style="margin: 0 0 8px; font-size: 18px; line-height: 1.7">我打造穩定、可擴展且安全的基礎設施平台，讓開發團隊專注在產品，而不是救火。</p>
-<p style="margin: 0; font-size: 18px; line-height: 1.7">臺大資管碩士，約 6 年軟體與 DevOps 經驗。曾擔任團隊唯一的 DevOps &amp; Platform 工程師，從零建構 AWS 雲端架構、維運 4 座 EKS 叢集，並建置 MLOps 平台。</p>
+<div style="display: flex; flex-wrap: wrap; gap: 8px; padding-bottom: 14px; border-bottom: 1px solid #e9e9e7; font-size: 14px"><span style="padding: 3px 10px; border-radius: 4px; background: #e7f0f8; color: #1f4d7a">DevOps Engineer</span><span style="padding: 3px 10px; border-radius: 4px; background: #e8f1ec; color: #2b5c3f">Platform Engineer</span><span style="padding: 3px 10px; border-radius: 4px; background: #f1efe9; color: #5a5040">Kubernetes</span><span style="padding: 3px 10px; border-radius: 4px; background: #f8ece0; color: #7a4416">AWS</span><span style="padding: 3px 10px; border-radius: 4px; background: #f6e8ee; color: #7a2e4f">MLOps</span></div>
+<p style="margin: 24px 0 8px; font-size: 18px; line-height: 1.7">我專注於打造穩定、可擴展、安全與成本優化的基礎設施平台，讓開發團隊能專注在產品。</p>
+<p style="margin: 0; font-size: 18px; line-height: 1.7">臺大資管碩士，約 6 年軟體與 DevOps 經驗。曾擔任團隊唯一的 DevOps &amp; Platform Engineer，從零建構 AWS 雲端架構與 EKS 叢集，並建置 MLOps 平台，自動化團隊軟體部署與流程優化。</p>
+<details class="bio" style="margin-top: 16px">
+<summary style="display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 14px; font-size: 15px; border: 1px solid #e0dfdc; border-radius: 6px"><span class="bio-more">閱讀完整自傳</span><span class="bio-less">收合自傳</span><svg class="bio-chev" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"></path></svg></summary>
+<div style="display: flex; flex-direction: column; gap: 20px; margin-top: 24px; padding-top: 24px; border-top: 1px solid #e9e9e7; font-size: 16px; line-height: 1.8">
+<div><h3 style="margin: 0 0 6px; font-size: 17px; font-weight: 700">從零打造 AWS 平台</h3><p style="margin: 0">在 Calyx 擔任團隊唯一的 DevOps &amp; Platform 工程師，從零建構並維運整個 AWS 基礎設施，管理 4 座 EKS 叢集（Tokyo 負責對外服務，Oregon 負責 AI 影像 data pipeline，各分 staging / production），讓前後端與 ML 工程師的服務自動部署到對應環境。</p></div>
+<div><h3 style="margin: 0 0 6px; font-size: 17px; font-weight: 700">安全與穩定</h3><p style="margin: 0">把 staging 與 production 共用的 VPC 拆成獨立環境、EKS API endpoint 改為私有存取、以 VPN 保護內部服務、以 PrivateLink 連線 MongoDB，降低攻擊面並符合 ISO 27001。同時負責 MongoDB Atlas 與 AWS MSK 的日常維運。</p></div>
+<div><h3 style="margin: 0 0 6px; font-size: 17px; font-weight: 700">成本優化</h3><p style="margin: 0">S3 Gateway Endpoint 每月省下約 NT$200,000 的 NAT 傳輸費；Intelligent-Tiering 與 Lifecycle Policy 降低約 58% 長期儲存成本；KEDA + Karpenter 讓 GPU 算力隨 pipeline 流量擴縮，避免閒置。</p></div>
+<div><h3 style="margin: 0 0 6px; font-size: 17px; font-weight: 700">MLOps 平台</h3><p style="margin: 0">以 Flyte、MLflow、Ray 獨立建置平台，把原本要人工到 CloudWatch 盯 consumer lag、再手動啟動訓練的流程，整合成一條自動 pipeline：feature extraction 以 Ray 分散式運算，完成後直接接續訓練，模型通過評估才註冊，實驗可重現。也規劃了以 GitOps 統一模型上線：MLflow 核准後更新 manifest repo，由 Argo CD 部署至 Ray Serve。</p></div>
+<div><h3 style="margin: 0 0 6px; font-size: 17px; font-weight: 700">職涯方向</h3><p style="margin: 0">從台達電的地端 K8s 維運，到 Calyx 的雲端架構、Terraform、GitOps 與可觀測性，我想往 Platform / Infra Engineer 發展，打造穩定、可擴展且安全的平台，讓團隊更有效率，而不是被動救火。</p></div>
+<div><h3 style="margin: 0 0 6px; font-size: 17px; font-weight: 700">個人特質</h3><p style="margin: 0">目標明確、積極進取，下班後持續修國外課程精進自己，也樂於把新知分享給團隊。我相信找到志同道合的團隊，一群人可以走得更遠。</p></div>
+</div>
+</details>
 </div>
 
 </section>
@@ -96,7 +111,7 @@ a{color:#37352f}a:hover{color:#000000}
 <div><h3 style="margin: 0 0 6px; font-size: 17px; font-weight: 700">Container</h3><p style="margin: 0">Kubernetes (EKS, MicroK8s, K3s) · Helm · Docker · KEDA · Karpenter</p></div>
 <div><h3 style="margin: 0 0 6px; font-size: 17px; font-weight: 700">CI/CD</h3><p style="margin: 0">ArgoCD · GitHub Actions · GitLab CI/CD</p></div>
 <div><h3 style="margin: 0 0 6px; font-size: 17px; font-weight: 700">Observability</h3><p style="margin: 0">Prometheus · Grafana · Loki · CloudWatch</p></div>
-<div><h3 style="margin: 0 0 6px; font-size: 17px; font-weight: 700">Data &amp; MLOps</h3><p style="margin: 0">Kafka (MSK) · Flyte · MLflow · Ray · Dagster</p></div>
+<div><h3 style="margin: 0 0 6px; font-size: 17px; font-weight: 700">Data &amp; MLOps</h3><p style="margin: 0">Kafka (MSK) · Flyte · MLflow · Ray</p></div>
 <div><h3 style="margin: 0 0 6px; font-size: 17px; font-weight: 700">Security</h3><p style="margin: 0">ISO 27001 實務：IAM、MFA、最小權限、網路隔離、TLS</p></div>
 </div>
 </section>

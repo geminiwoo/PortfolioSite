@@ -1,6 +1,6 @@
 # PortfolioSite — design source
 
-Exported from the Claude Design canvas "吳承翰 個人網站" on 2026-12-12 (design v5).
+Exported from the Claude Design canvas "吳承翰 個人網站" on 2026-12-12 (design v6).
 
 ## Structure
 - `canvas.json` — canvas index: pages (artboards), frame sizes, order.
@@ -13,7 +13,7 @@ Exported from the Claude Design canvas "吳承翰 個人網站" on 2026-12-12 (d
 ## Pages
 | Design file | Preview | Route | Sections |
 |---|---|---|---|
-| Home.dc.html | index.html | `/` | Nav · Hero (photo, name, role tags, intro) · 工作經歷 · 技能 · Links row · Footer |
+| Home.dc.html | index.html | `/` | Nav · Hero (photo, name, role tags incl. MLOps, two-paragraph intro, 閱讀完整自傳 toggle) · 工作經歷 · 技能 · Links row · Footer |
 | Experience.dc.html | experience.html | `/experience` | Nav · 工作專案與成效 header (icon and title on one line) · 精選專案 cards · What I Do · Impact · Footer |
 | Notes.dc.html | notes.html | `/notes` | Nav · 系統設計筆記 header (icon and title on one line) · diagram card groups · Footer |
 | NotesViewer.dc.html | notes-viewer.html | overlay on `/notes` | Full-screen diagram viewer: title bar with 關閉, grey stage, diagram centred, zoom toolbar bottom-left (− / percent = fit / +) |
@@ -34,6 +34,14 @@ The viewer artboard documents the viewer already implemented in `components/app/
 Card: screenshot (16:10, cover, anchored top-left) linking to the demo in a new tab · title · one-line description · demo host · buttons Demo (new tab) / 架構圖. No GitHub button (matches the live site).
 
 架構圖 behaviour: opens the full-screen diagram viewer directly on the Side Projects page (reuse `DiagramPanZoom` from the Notes page, same toolbar, fit on open, Esc / 關閉 returns to Side Projects). It does not navigate to `/notes`.
+
+## Home hero (v6)
+- Role tags: DevOps / Platform Engineer tags plus a pink **MLOps** tag after AWS (same pink as MLOps tags on 工作專案與成效).
+- Intro: replaced by the two paragraphs in the design (no more 「嗨，我是承翰。」).
+- 閱讀完整自傳: a `<details class="bio">` toggle under the intro. Closed by default; the button label switches to 收合自傳 (chevron flips) when open; open shows the autobiography under six headings: 從零打造 AWS 平台 · 安全與穩定 · 成本優化 · MLOps 平台 · 職涯方向 · 個人特質.
+- The profile photo keeps its 3:4 ratio and stays at the top (`align-self: flex-start`) when the autobiography is expanded; it must not stretch with the text column.
+
+- 技能 table: Dagster removed from Data & MLOps (now Kafka (MSK) · Flyte · MLflow · Ray). Dagster still appears in the 台達 work-history bullet (Home) and the On-prem K8s project card (工作專案與成效); those were not changed in this update.
 
 ## Design tokens
 - Fonts: `Source Serif 4` (Latin) + `Noto Serif TC` (Chinese), Google Fonts.
