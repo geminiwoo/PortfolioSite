@@ -10,7 +10,7 @@ export type NavKey = "home" | "experience" | "notes";
 const NAV_ITEMS: { key: NavKey; href: string; label: string; icon: ReactNode }[] = [
   { key: "home", href: "/", label: "首頁", icon: <HomeIcon /> },
   { key: "experience", href: "/experience", label: "專案與成效", icon: <BriefcaseIcon /> },
-  { key: "notes", href: "/notes", label: "架構筆記", icon: <DiagramIcon /> },
+  { key: "notes", href: "/notes", label: "系統設計筆記", icon: <DiagramIcon /> },
 ];
 
 export function SiteNav({ current }: { current?: NavKey }) {
