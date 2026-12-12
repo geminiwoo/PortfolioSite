@@ -86,15 +86,6 @@ export const MailIcon = () => (
   </Stroke>
 );
 
-export const FileDownloadIcon = () => (
-  <Stroke size={16}>
-    <path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z" />
-    <path d="M14 3v5h5" />
-    <path d="M12 12v6" />
-    <path d="m9 15 3 3 3-3" />
-  </Stroke>
-);
-
 export const ChevronDownIcon = ({ className }: { className?: string }) => (
   <Stroke size={16} className={className}>
     <path d="m6 9 6 6 6-6" />
@@ -105,37 +96,6 @@ export const ArrowUpRightIcon = ({ size = 14, width = 2 }: { size?: number; widt
   <Stroke size={size} width={width}>
     <path d="M7 17 17 7" />
     <path d="M8 7h9v9" />
-  </Stroke>
-);
-
-export const CloudIcon = () => (
-  <Stroke size={22}>
-    <path d="M7 18a4 4 0 0 1-.6-7.96A6 6 0 0 1 18 9a4.5 4.5 0 0 1-.5 9z" />
-  </Stroke>
-);
-
-export const CubeIcon = () => (
-  <Stroke size={22}>
-    <path d="m12 2 9 5v10l-9 5-9-5V7z" />
-    <path d="m12 12 9-5" />
-    <path d="M12 12v10" />
-    <path d="M12 12 3 7" />
-  </Stroke>
-);
-
-export const BranchIcon = () => (
-  <Stroke size={22}>
-    <circle cx="6" cy="6" r="2.5" />
-    <circle cx="6" cy="18" r="2.5" />
-    <circle cx="18" cy="12" r="2.5" />
-    <path d="M6 8.5v7" />
-    <path d="M8.5 6h3a4 4 0 0 1 4 4v-.5" />
-  </Stroke>
-);
-
-export const PulseIcon = () => (
-  <Stroke size={22}>
-    <path d="M3 12h4l3-8 4 16 3-8h4" />
   </Stroke>
 );
 

@@ -1,14 +1,13 @@
 // Home (design-src/artboards/Home.dc.html): hero, 工作經歷, 技能, contact links.
 
 import type { ContactIcon, Job, TagItem } from "@/lib/content";
-import { ChevronDownIcon, FileDownloadIcon, GithubIcon, LinkedinIcon, MailIcon } from "./Icons";
+import { ChevronDownIcon, GithubIcon, LinkedinIcon, MailIcon } from "./Icons";
 import { Copyright, PageFrame, SiteNav, Tag } from "./SiteChrome";
 
 const CONTACT_ICONS: Record<ContactIcon, () => React.JSX.Element> = {
   github: GithubIcon,
   linkedin: LinkedinIcon,
   mail: MailIcon,
-  file: FileDownloadIcon,
 };
 
 export interface HomePageProps {
