@@ -1,9 +1,9 @@
 "use client";
 
-import { DiagramStage } from "@/components/design/NotesPage";
+import { DiagramStage } from "@/components/design/DiagramViewer";
 import { useDiagramPanZoom } from "./useDiagramPanZoom";
 
-// Pan & zoom for the open diagram. Keyed by diagram in NotesViewerContainer, so
+// Pan & zoom for the open diagram. Its container keys it by diagram, so
 // each diagram starts fitted to the screen.
 export default function DiagramStageContainer({ src, alt }: { src: string; alt: string }) {
   const { zoomIn, zoomOut, fit, ...stage } = useDiagramPanZoom(src);

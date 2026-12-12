@@ -1,4 +1,4 @@
-/* Styles transcribed from design-src/artboards/*.dc.html (design v3). */
+/* Styles transcribed from design-src/artboards/*.dc.html (design v4). */
 
 /* ===== Tokens ===== */
 :root {
@@ -77,6 +77,14 @@ a:hover {
   font-size: 44px;
   line-height: 1.2;
   font-weight: 700;
+}
+/* The design shrinks only these two titles, which would otherwise wrap next to
+   their icon on phones. */
+@media (max-width: 639px) {
+  .exp-header .page-title,
+  .notes-header .page-title {
+    font-size: 34px;
+  }
 }
 
 .tag {
@@ -276,13 +284,6 @@ a:hover {
   display: flex;
   color: var(--muted-dark);
 }
-/* Code-only, as on Notes: at 44px the seven-character title next to the icon
-   breaks onto a second line on phones (the design only has 1440px artboards). */
-@media (max-width: 639px) {
-  .exp-header .page-title {
-    font-size: 34px;
-  }
-}
 
 .exp-section {
   padding: 48px 0;
@@ -399,13 +400,6 @@ a:hover {
   display: flex;
   color: var(--muted-dark);
 }
-/* Code-only: at 44px the six-character title next to the icon breaks onto a
-   second line on phones. Not drawn in the design (1440px artboards only). */
-@media (max-width: 639px) {
-  .notes-header .page-title {
-    font-size: 36px;
-  }
-}
 .notes-header__intro {
   margin: 14px 0 0;
   padding-bottom: 24px;
@@ -502,7 +496,8 @@ a:hover {
   color: var(--text-strong);
 }
 
-/* Viewer (NotesViewer.dc.html). Pan & zoom gestures are code-only. */
+/* ===== Shared: diagram viewer (NotesViewer.dc.html, SideProjectsViewer*.dc.html) =====
+   Opened from Notes and Side Projects. Pan & zoom gestures are code-only. */
 .diagram-viewer {
   position: fixed;
   inset: 0;
@@ -698,6 +693,17 @@ a:hover {
   text-decoration: none;
   border: 1px solid var(--button-border);
   border-radius: 6px;
+}
+/* 架構圖 is a button (it opens the viewer) drawn like the Demo link. */
+button.sp-card__button {
+  background: none;
+  font: inherit;
+  font-size: 15px;
+  color: var(--text);
+  cursor: pointer;
+}
+button.sp-card__button:hover {
+  color: var(--text-strong);
 }
 
 /* ===== Page: 404 (not drawn in design v1) ===== */
