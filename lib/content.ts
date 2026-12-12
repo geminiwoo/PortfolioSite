@@ -206,7 +206,8 @@ export interface DiagramGroup {
   title: string;
   description: string;
   tone: Tone;
-  // Excalidraw SVG exports in public/diagrams/, named as in the design.
+  // Excalidraw SVG exports in public/diagrams/. Each has a WebP thumbnail of the
+  // same base name in public/diagrams/thumbs/ (scripts/diagram-thumbs.mjs).
   diagrams: { title: string; file: string }[];
 }
 
@@ -221,7 +222,6 @@ export const diagramGroups: DiagramGroup[] = [
     diagrams: [
       { title: "Google News", file: "GoogleNewsDesign.svg" },
       { title: "Ad Click Aggregator", file: "AdClickAggregator.svg" },
-      { title: "Live Comments System", file: "LiveCommentsSystem.svg" },
       { title: "AI System Design", file: "AISystemDesign.svg" },
     ],
   },
@@ -243,7 +243,7 @@ export const diagramGroups: DiagramGroup[] = [
     description: "部署流程、資安與機器學習平台",
     tone: "orange",
     diagrams: [
-      { title: "Video CI/CD", file: "VideoCICD.svg" },
+      { title: "Edge Device CI/CD", file: "EdgeDeviceCICD.svg" },
       { title: "DevSecOps", file: "DevSecOps.svg" },
       { title: "MLOps", file: "MLOps.svg" },
       { title: "AI Workflow", file: "AIWorkflow.svg" },

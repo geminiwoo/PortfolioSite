@@ -15,6 +15,7 @@ export default function NotesPageContainer() {
       title: diagram.title,
       file: diagram.file,
       src: publicAsset(`diagrams/${diagram.file}`),
+      thumbSrc: publicAsset(`diagrams/thumbs/${diagram.file.replace(/\.svg$/, ".webp")}`),
     })),
   }));
 
