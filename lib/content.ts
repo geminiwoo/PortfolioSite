@@ -226,6 +226,18 @@ export const diagramGroups: DiagramGroup[] = [
     ],
   },
   {
+    title: "設計模式",
+    description: "System Design 常見問題的通用解法",
+    tone: "neutral",
+    diagrams: [
+      { title: "Contention", file: "Contention.svg" },
+      { title: "Realtime Updates", file: "RealtimeUpdates.svg" },
+      { title: "Multistep Process", file: "MultistepProcess.svg" },
+      { title: "Handle Large Blob", file: "HandleLargeBlob.svg" },
+      { title: "Long Running Task", file: "LongRunningTask.svg" },
+    ],
+  },
+  {
     title: "基礎元件與工具",
     description: "常用元件的內部運作與架構重點",
     tone: "green",

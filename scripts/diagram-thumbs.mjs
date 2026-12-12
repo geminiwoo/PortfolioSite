@@ -52,13 +52,18 @@ for (const file of svgs) {
       const img = new Image();
       img.src = src;
       await img.decode();
-      const scale = Math.min(width / img.naturalWidth, height / img.naturalHeight, 1);
+      // A portrait diagram shrunk whole into a 16:10 card is an unreadable sliver,
+      // so it shows its top section at the card's ratio; the viewer has the rest.
+      const sw = img.naturalWidth;
+      const sh = img.naturalHeight > sw ? Math.round((sw * height) / width) : img.naturalHeight;
+      const scale = Math.min(width / sw, height / sh, 1);
       const canvas = document.createElement("canvas");
-      canvas.width = Math.max(1, Math.round(img.naturalWidth * scale));
-      canvas.height = Math.max(1, Math.round(img.naturalHeight * scale));
+      canvas.width = Math.max(1, Math.round(sw * scale));
+      canvas.height = Math.max(1, Math.round(sh * scale));
       const ctx = canvas.getContext("2d");
       ctx.imageSmoothingQuality = "high";
-      ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+      if (sh === img.naturalHeight) ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+      else ctx.drawImage(img, 0, 0, sw, sh, 0, 0, canvas.width, canvas.height);
       return canvas.toDataURL("image/webp", quality);
     },
     { src: `${origin}/${encodeURIComponent(file)}`, width: WIDTH, height: HEIGHT, quality: QUALITY },
