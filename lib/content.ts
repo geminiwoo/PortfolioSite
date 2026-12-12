@@ -18,11 +18,38 @@ export const profile = {
     { label: "Platform Engineer", tone: "green" },
     { label: "Kubernetes", tone: "neutral" },
     { label: "AWS", tone: "orange" },
+    { label: "MLOps", tone: "pink" },
   ] satisfies TagItem[],
   intro: [
-    "嗨，我是承翰。",
-    "我打造穩定、可擴展且安全的基礎設施平台，讓開發團隊專注在產品，而不是救火。",
-    "臺大資管碩士，約 6 年軟體與 DevOps 經驗。曾擔任團隊唯一的 DevOps & Platform 工程師，從零建構 AWS 雲端架構、維運 4 座 EKS 叢集，並建置 MLOps 平台。",
+    "我專注於打造穩定、可擴展、安全與成本優化的基礎設施平台，讓開發團隊能專注在產品。",
+    "臺大資管碩士，約 6 年軟體與 DevOps 經驗。曾擔任團隊唯一的 DevOps & Platform Engineer，從零建構 AWS 雲端架構與 EKS 叢集，並建置 MLOps 平台，自動化團隊軟體部署與流程優化。",
+  ],
+  // 閱讀完整自傳: shown under the intro, collapsed by default.
+  bio: [
+    {
+      title: "從零打造 AWS 平台",
+      body: "在 Calyx 擔任團隊唯一的 DevOps & Platform 工程師，從零建構並維運整個 AWS 基礎設施，管理 4 座 EKS 叢集（Tokyo 負責對外服務，Oregon 負責 AI 影像 data pipeline，各分 staging / production），讓前後端與 ML 工程師的服務自動部署到對應環境。",
+    },
+    {
+      title: "安全與穩定",
+      body: "把 staging 與 production 共用的 VPC 拆成獨立環境、EKS API endpoint 改為私有存取、以 VPN 保護內部服務、以 PrivateLink 連線 MongoDB，降低攻擊面並符合 ISO 27001。同時負責 MongoDB Atlas 與 AWS MSK 的日常維運。",
+    },
+    {
+      title: "成本優化",
+      body: "S3 Gateway Endpoint 每月省下約 NT$200,000 的 NAT 傳輸費；Intelligent-Tiering 與 Lifecycle Policy 降低約 58% 長期儲存成本；KEDA + Karpenter 讓 GPU 算力隨 pipeline 流量擴縮，避免閒置。",
+    },
+    {
+      title: "MLOps 平台",
+      body: "以 Flyte、MLflow、Ray 獨立建置平台，把原本要人工到 CloudWatch 盯 consumer lag、再手動啟動訓練的流程，整合成一條自動 pipeline：feature extraction 以 Ray 分散式運算，完成後直接接續訓練，模型通過評估才註冊，實驗可重現。也規劃了以 GitOps 統一模型上線：MLflow 核准後更新 manifest repo，由 Argo CD 部署至 Ray Serve。",
+    },
+    {
+      title: "職涯方向",
+      body: "從台達電的地端 K8s 維運，到 Calyx 的雲端架構、Terraform、GitOps 與可觀測性，我想往 Platform / Infra Engineer 發展，打造穩定、可擴展且安全的平台，讓團隊更有效率，而不是被動救火。",
+    },
+    {
+      title: "個人特質",
+      body: "目標明確、積極進取，下班後持續修國外課程精進自己，也樂於把新知分享給團隊。我相信找到志同道合的團隊，一群人可以走得更遠。",
+    },
   ],
   // Served from public/. When the file is missing the design's placeholder shows.
   photoFile: "profile.jpg",
@@ -82,7 +109,7 @@ export const skills: { title: string; body: string }[] = [
   { title: "Container", body: "Kubernetes (EKS, MicroK8s, K3s) · Helm · Docker · KEDA · Karpenter" },
   { title: "CI/CD", body: "ArgoCD · GitHub Actions · GitLab CI/CD" },
   { title: "Observability", body: "Prometheus · Grafana · Loki · CloudWatch" },
-  { title: "Data & MLOps", body: "Kafka (MSK) · Flyte · MLflow · Ray · Dagster" },
+  { title: "Data & MLOps", body: "Kafka (MSK) · Flyte · MLflow · Ray" },
   { title: "Security", body: "ISO 27001 實務：IAM、MFA、最小權限、網路隔離、TLS" },
 ];
 

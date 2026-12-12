@@ -2,10 +2,21 @@
 
 import type { ReactNode } from "react";
 
-function Stroke({ size, width = 1.8, children }: { size: number; width?: number; children: ReactNode }) {
+function Stroke({
+  size,
+  width = 1.8,
+  className,
+  children,
+}: {
+  size: number;
+  width?: number;
+  className?: string;
+  children: ReactNode;
+}) {
   return (
     <svg
       aria-hidden="true"
+      className={className}
       width={size}
       height={size}
       viewBox="0 0 24 24"
@@ -81,6 +92,12 @@ export const FileDownloadIcon = () => (
     <path d="M14 3v5h5" />
     <path d="M12 12v6" />
     <path d="m9 15 3 3 3-3" />
+  </Stroke>
+);
+
+export const ChevronDownIcon = ({ className }: { className?: string }) => (
+  <Stroke size={16} className={className}>
+    <path d="m6 9 6 6 6-6" />
   </Stroke>
 );
 

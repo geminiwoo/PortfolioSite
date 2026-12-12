@@ -1,4 +1,4 @@
-/* Styles transcribed from design-src/artboards/*.dc.html (design v4). */
+/* Styles transcribed from design-src/artboards/*.dc.html (design v5). */
 
 /* ===== Tokens ===== */
 :root {
@@ -129,6 +129,7 @@ a:hover {
 .home-hero__photo {
   flex: 0 0 260px;
   width: 260px;
+  align-self: flex-start;
   aspect-ratio: 3 / 4;
   object-fit: cover;
 }
@@ -175,6 +176,51 @@ a:hover {
 }
 .home-hero__intro:last-of-type {
   margin-bottom: 0;
+}
+
+/* 閱讀完整自傳: native <details>, so open/closed lives in the DOM, not in React. */
+.bio {
+  margin-top: 16px;
+}
+.bio__toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 0 14px;
+  font-size: 15px;
+  border: 1px solid var(--button-border);
+  border-radius: 6px;
+  list-style: none;
+  cursor: pointer;
+}
+.bio__toggle::-webkit-details-marker {
+  display: none;
+}
+.bio[open] .bio__chevron {
+  transform: rotate(180deg);
+}
+.bio[open] .bio__more,
+.bio:not([open]) .bio__less {
+  display: none;
+}
+.bio__sections {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  margin-top: 24px;
+  padding-top: 24px;
+  border-top: 1px solid var(--border);
+  font-size: 16px;
+  line-height: 1.8;
+}
+.bio__title {
+  margin: 0 0 6px;
+  font-size: 17px;
+  font-weight: 700;
+}
+.bio__body {
+  margin: 0;
 }
 
 .home-section {
