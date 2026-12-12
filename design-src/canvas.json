@@ -2,21 +2,11 @@
   "v": 3,
   "attachments": {},
   "boards": {
-    "Home.dc.html": {
-      "expand": "fill",
-      "h": 2700,
-      "handmade": true,
-      "is_interactive": true,
-      "title": "首頁 Home",
-      "w": 1440,
-      "x": 0,
-      "y": 0
-    },
     "Experience.dc.html": {
       "expand": "fill",
       "h": 2900,
       "is_interactive": true,
-      "title": "專案與成效",
+      "title": "工作專案與成效",
       "w": 1440,
       "x": 1520,
       "y": 0
@@ -38,6 +28,25 @@
       "w": 1440,
       "x": 4560,
       "y": 0
+    },
+    "SideProjects.dc.html": {
+      "expand": "fill",
+      "h": 1400,
+      "is_interactive": true,
+      "title": "Side Projects",
+      "w": 1440,
+      "x": 6080,
+      "y": 0
+    },
+    "Home.dc.html": {
+      "expand": "fill",
+      "h": 2700,
+      "handmade": true,
+      "is_interactive": true,
+      "title": "首頁 Home",
+      "w": 1440,
+      "x": 0,
+      "y": 0
     }
   },
   "createdOnFiles": {
@@ -53,8 +62,14 @@
     "NotesViewer.dc.html",
     "Home.dc.html",
     "Experience.dc.html",
-    "Notes.dc.html"
+    "Notes.dc.html",
+    "SideProjects.dc.html"
   ],
-  "pages": [],
+  "pages": [
+    {
+      "id": "page-1",
+      "name": "Page 1"
+    }
+  ],
   "title": "吳承翰 個人網站"
 }
