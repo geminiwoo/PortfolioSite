@@ -271,3 +271,43 @@ export const diagramGroups: DiagramGroup[] = [
     ],
   },
 ];
+
+// ---------- Side Projects ----------
+
+export const sideProjectsIntro = "工作之外自己動手做的專案，附上原始碼與線上展示。";
+
+export interface SideProject {
+  title: string;
+  description: string;
+  demoUrl: string;
+  // Screenshot in public/side-projects/ (WebP, converted from design-src/assets/).
+  screenshot: { file: string; alt: string };
+  // Repository URL; the GitHub button is hidden until it is set.
+  githubUrl?: string;
+  // Architecture diagram in public/diagrams/ (one of diagramGroups' files); the
+  // 架構圖 button opens it in the /notes viewer.
+  diagram?: string;
+}
+
+export const sideProjects: SideProject[] = [
+  {
+    title: "Course Match",
+    description: "補習班老師與家長的課程時段媒合系統。家長幫孩子勾選可上課的時段，報名人數達到門檻就自動開班。",
+    demoUrl: "https://course-demo.shunikit.com/",
+    screenshot: { file: "course-match.webp", alt: "Course Match 首頁：選擇家長或老師身份" },
+    diagram: "CourseMatch.svg",
+  },
+  {
+    title: "Expense Tracker",
+    description: "兩人共用的記帳 web app「薯妮記帳系統」，一起記錄日常收支。",
+    demoUrl: "https://app.shunikit.com/",
+    screenshot: { file: "expense-tracker.webp", alt: "Expense Tracker 登入畫面：薯妮記帳系統" },
+    diagram: "ExpenseTracker-DevSecOps.svg",
+  },
+  {
+    title: "Task Management",
+    description: "個人的任務排程與專案管理工具，用甘特圖檢視未來三週的專案、任務與週期性任務。",
+    demoUrl: "https://pm.shunikit.com/",
+    screenshot: { file: "task-management.webp", alt: "Task Management 甘特圖：未來三週的專案與任務" },
+  },
+];

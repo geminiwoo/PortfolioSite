@@ -3,14 +3,15 @@
 import type { ReactNode } from "react";
 import Link from "next/link";
 import type { Tone } from "@/lib/content";
-import { BriefcaseIcon, DiagramIcon, HomeIcon } from "./Icons";
+import { BriefcaseIcon, DiagramIcon, HomeIcon, TerminalIcon } from "./Icons";
 
-export type NavKey = "home" | "experience" | "notes";
+export type NavKey = "home" | "experience" | "notes" | "side-projects";
 
 const NAV_ITEMS: { key: NavKey; href: string; label: string; icon: ReactNode }[] = [
   { key: "home", href: "/", label: "首頁", icon: <HomeIcon /> },
-  { key: "experience", href: "/experience", label: "專案與成效", icon: <BriefcaseIcon /> },
+  { key: "experience", href: "/experience", label: "工作專案與成效", icon: <BriefcaseIcon /> },
   { key: "notes", href: "/notes", label: "系統設計筆記", icon: <DiagramIcon /> },
+  { key: "side-projects", href: "/side-projects", label: "Side Projects", icon: <TerminalIcon /> },
 ];
 
 export function SiteNav({ current }: { current?: NavKey }) {

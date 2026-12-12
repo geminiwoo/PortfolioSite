@@ -1,4 +1,4 @@
-/* Styles transcribed from design-src/artboards/*.dc.html (design v2). */
+/* Styles transcribed from design-src/artboards/*.dc.html (design v3). */
 
 /* ===== Tokens ===== */
 :root {
@@ -275,6 +275,13 @@ a:hover {
 .exp-header__icon {
   display: flex;
   color: var(--muted-dark);
+}
+/* Code-only, as on Notes: at 44px the seven-character title next to the icon
+   breaks onto a second line on phones (the design only has 1440px artboards). */
+@media (max-width: 639px) {
+  .exp-header .page-title {
+    font-size: 34px;
+  }
 }
 
 .exp-section {
@@ -600,6 +607,97 @@ a:hover {
   margin: auto;
   font-size: 15px;
   color: var(--muted);
+}
+
+/* ===== Page: Side Projects ===== */
+.sp-header {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin-top: 56px;
+}
+.sp-header__icon {
+  display: flex;
+  color: var(--muted-dark);
+}
+.sp-header__intro {
+  margin: 14px 0 0;
+  padding-bottom: 24px;
+  border-bottom: 1px solid var(--border);
+  font-size: 18px;
+  line-height: 1.7;
+  color: var(--muted-dark);
+}
+
+.sp-section {
+  padding: 44px 0;
+  border-bottom: 1px solid var(--divider);
+}
+.sp-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  gap: 24px;
+}
+.sp-card {
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+.sp-card__shot-link {
+  display: block;
+  border-bottom: 1px solid var(--border);
+}
+.sp-card__shot {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  object-fit: cover;
+  object-position: top left;
+  background: var(--thumb-bg);
+}
+.sp-card__body {
+  padding: 16px 18px 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  flex: 1;
+}
+.sp-card__title {
+  margin: 0;
+  font-size: 21px;
+  font-weight: 700;
+  line-height: 1.35;
+}
+.sp-card__desc {
+  margin: 0;
+  font-size: 15px;
+  line-height: 1.7;
+  color: var(--muted-dark);
+}
+.sp-card__host {
+  margin: 0;
+  font-size: 14px;
+  color: var(--muted);
+}
+.sp-card__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: auto;
+  padding-top: 4px;
+}
+.sp-card__button {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 0 14px;
+  font-size: 15px;
+  text-decoration: none;
+  border: 1px solid var(--button-border);
+  border-radius: 6px;
 }
 
 /* ===== Page: 404 (not drawn in design v1) ===== */
