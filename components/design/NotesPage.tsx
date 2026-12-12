@@ -1,5 +1,6 @@
 // 架構筆記 (design-src/artboards/Notes.dc.html): diagram card groups + viewer.
 
+import type { HTMLAttributes, ReactNode, Ref } from "react";
 import type { Tone } from "@/lib/content";
 import { ArrowUpRightIcon, DiagramLargeIcon } from "./Icons";
 import { Copyright, PageFrame, SiteNav, Tag } from "./SiteChrome";
@@ -30,9 +31,86 @@ export interface NotesPageProps {
   openDiagram?: DiagramCard;
   onOpen: (id: string) => void;
   onClose: () => void;
+  /** Draws the open diagram (pan & zoom lives in the app layer). */
+  renderDiagram: (diagram: DiagramCard & { src: string }) => ReactNode;
 }
 
-export default function NotesPage({ intro, groups, copyright, openDiagram, onOpen, onClose }: NotesPageProps) {
+export interface DiagramStageProps {
+  src: string;
+  alt: string;
+  stageRef: Ref<HTMLDivElement>;
+  imageRef: Ref<HTMLImageElement>;
+  /** CSS transform placing the image; undefined until it has been fitted. */
+  transform?: string;
+  pointerHandlers: Pick<
+    HTMLAttributes<HTMLDivElement>,
+    "onPointerDown" | "onPointerMove" | "onPointerUp" | "onPointerCancel"
+  >;
+  onImageLoad: () => void;
+  zoomPercent: number;
+  onZoomIn: () => void;
+  onZoomOut: () => void;
+  onFit: () => void;
+}
+
+// Not drawn in design v1: pan & zoom surface plus a floating zoom toolbar,
+// bottom-left like Excalidraw's. State and gestures live in useDiagramPanZoom.
+export function DiagramStage({
+  src,
+  alt,
+  stageRef,
+  imageRef,
+  transform,
+  pointerHandlers,
+  onImageLoad,
+  zoomPercent,
+  onZoomIn,
+  onZoomOut,
+  onFit,
+}: DiagramStageProps) {
+  return (
+    <>
+      <div ref={stageRef} className="diagram-panzoom" {...pointerHandlers}>
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img
+          ref={imageRef}
+          className="diagram-panzoom__image"
+          src={src}
+          alt={alt}
+          draggable={false}
+          onLoad={onImageLoad}
+          style={transform ? { transform } : { visibility: "hidden" }}
+        />
+      </div>
+      <div className="zoom-controls" role="toolbar" aria-label="縮放">
+        <button type="button" className="zoom-controls__button" onClick={onZoomOut} aria-label="縮小">
+          −
+        </button>
+        <button
+          type="button"
+          className="zoom-controls__button zoom-controls__value"
+          onClick={onFit}
+          title="符合畫面（0）"
+        >
+          {zoomPercent}%
+        </button>
+        <button type="button" className="zoom-controls__button" onClick={onZoomIn} aria-label="放大">
+          +
+        </button>
+      </div>
+    </>
+  );
+}
+
+export default function NotesPage({
+  intro,
+  groups,
+  copyright,
+  openDiagram,
+  onOpen,
+  onClose,
+  renderDiagram,
+}: NotesPageProps) {
   return (
     <PageFrame>
       <SiteNav current="notes" />
@@ -84,7 +162,7 @@ export default function NotesPage({ intro, groups, copyright, openDiagram, onOpe
       <Copyright text={copyright} />
 
       {openDiagram && (
-        // Not drawn in design v1: plainest full-screen viewer. Scroll / pinch to zoom.
+        // Not drawn in design v1: full-screen viewer with Excalidraw-style pan & zoom.
         <div className="diagram-viewer" role="dialog" aria-modal="true" aria-label={openDiagram.title}>
           <div className="diagram-viewer__bar">
             <h2 className="diagram-viewer__title">{openDiagram.title}</h2>
@@ -94,8 +172,7 @@ export default function NotesPage({ intro, groups, copyright, openDiagram, onOpe
           </div>
           <div className="diagram-viewer__stage">
             {openDiagram.src ? (
-              // eslint-disable-next-line @next/next/no-img-element
-              <img className="diagram-viewer__image" src={openDiagram.src} alt={openDiagram.title} />
+              renderDiagram({ ...openDiagram, src: openDiagram.src })
             ) : (
               <p className="diagram-viewer__empty">圖檔尚未上傳：{openDiagram.file}</p>
             )}
