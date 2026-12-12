@@ -35,11 +35,19 @@ export const BriefcaseIcon = () => (
   </Stroke>
 );
 
-export const DiagramIcon = () => (
-  <Stroke size={18}>
+export const DiagramIcon = ({ size = 18 }: { size?: number }) => (
+  <Stroke size={size}>
     <rect x="3" y="3" width="7" height="7" rx="1" />
     <rect x="14" y="14" width="7" height="7" rx="1" />
     <path d="M10 6.5h4a3 3 0 0 1 3 3V14" />
+  </Stroke>
+);
+
+export const TerminalIcon = () => (
+  <Stroke size={18}>
+    <rect x="3" y="4" width="18" height="16" rx="2" />
+    <path d="m7 9 3 3-3 3" />
+    <path d="M13 15h4" />
   </Stroke>
 );
 
@@ -76,8 +84,8 @@ export const FileDownloadIcon = () => (
   </Stroke>
 );
 
-export const ArrowUpRightIcon = () => (
-  <Stroke size={14} width={2}>
+export const ArrowUpRightIcon = ({ size = 14, width = 2 }: { size?: number; width?: number }) => (
+  <Stroke size={size} width={width}>
     <path d="M7 17 17 7" />
     <path d="M8 7h9v9" />
   </Stroke>
@@ -130,5 +138,14 @@ export const DiagramLargeIcon = () => (
     <rect x="14" y="3" width="7" height="7" rx="1" />
     <path d="M10 6.5h4" />
     <path d="M17.5 10v4" />
+  </Stroke>
+);
+
+// Side Projects page header: the nav's terminal window, large.
+export const TerminalLargeIcon = () => (
+  <Stroke size={56}>
+    <rect x="3" y="4" width="18" height="16" rx="2" />
+    <path d="m7 9 3 3-3 3" />
+    <path d="M13 15h4" />
   </Stroke>
 );

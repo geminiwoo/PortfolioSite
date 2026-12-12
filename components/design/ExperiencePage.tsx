@@ -1,4 +1,4 @@
-// 專案與成效 (design-src/artboards/Experience.dc.html): 精選專案, What I Do, Impact.
+// 工作專案與成效 (design-src/artboards/Experience.dc.html): 精選專案, What I Do, Impact.
 
 import type { Project, ServiceIcon } from "@/lib/content";
 import { BranchIcon, BriefcaseFilledIcon, CloudIcon, CubeIcon, PulseIcon } from "./Icons";
@@ -27,7 +27,7 @@ export default function ExperiencePage({ projects, services, impacts, copyright 
         <div className="exp-header__icon">
           <BriefcaseFilledIcon />
         </div>
-        <h1 className="page-title">專案與成效</h1>
+        <h1 className="page-title">工作專案與成效</h1>
       </header>
 
       <section className="exp-section">
