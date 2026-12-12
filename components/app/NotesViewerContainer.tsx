@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from "react";
 import NotesPage, { type NotesGroup } from "@/components/design/NotesPage";
+import DiagramStageContainer from "./DiagramStageContainer";
 
 // Client side: which diagram is open in the viewer, Escape to close, page scroll lock.
 export default function NotesViewerContainer({
@@ -38,6 +39,9 @@ export default function NotesViewerContainer({
       openDiagram={openDiagram}
       onOpen={setOpenId}
       onClose={() => setOpenId(null)}
+      renderDiagram={(diagram) => (
+        <DiagramStageContainer key={diagram.id} src={diagram.src} alt={diagram.title} />
+      )}
     />
   );
 }

@@ -521,17 +521,69 @@ a:hover {
   color: var(--text-strong);
 }
 .diagram-viewer__stage {
+  position: relative;
   flex: 1;
-  overflow: auto;
+  min-height: 0;
   display: flex;
-  padding: 24px;
+  overflow: hidden;
   background: var(--thumb-bg);
 }
-/* margin:auto, not justify-content:center: centering with justify-content
-   pushes an oversized diagram past the left edge where it cannot be scrolled to. */
-.diagram-viewer__image {
+/* Pan & zoom surface: the image is placed by transform from its top-left corner. */
+.diagram-panzoom {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  touch-action: none;
+  cursor: grab;
+  user-select: none;
+}
+.diagram-panzoom:active {
+  cursor: grabbing;
+}
+.diagram-panzoom__image {
+  position: absolute;
+  top: 0;
+  left: 0;
   max-width: none;
-  margin: auto;
+  transform-origin: 0 0;
+  background: #ffffff;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.08);
+  pointer-events: none;
+}
+.zoom-controls {
+  position: absolute;
+  left: 16px;
+  bottom: 16px;
+  display: flex;
+  border: 1px solid var(--button-border);
+  border-radius: 8px;
+  background: var(--bg);
+  overflow: hidden;
+}
+.zoom-controls__button {
+  min-width: 44px;
+  min-height: 44px;
+  padding: 0 10px;
+  border: 0;
+  background: transparent;
+  font: inherit;
+  font-size: 16px;
+  color: var(--text);
+  cursor: pointer;
+}
+/* Hover only where there is a pointer: on touch screens it sticks after a tap. */
+@media (hover: hover) {
+  .zoom-controls__button:hover {
+    background: var(--thumb-bg);
+    color: var(--text-strong);
+  }
+}
+.zoom-controls__value {
+  min-width: 64px;
+  font-size: 14px;
+  font-variant-numeric: tabular-nums;
+  border-left: 1px solid var(--border);
+  border-right: 1px solid var(--border);
 }
 .diagram-viewer__empty {
   margin: auto;
