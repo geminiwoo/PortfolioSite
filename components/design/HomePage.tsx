@@ -1,7 +1,7 @@
 // Home (design-src/artboards/Home.dc.html): hero, 工作經歷, 技能, contact links.
 
 import type { ContactIcon, Job, TagItem } from "@/lib/content";
-import { FileDownloadIcon, GithubIcon, LinkedinIcon, MailIcon } from "./Icons";
+import { ChevronDownIcon, FileDownloadIcon, GithubIcon, LinkedinIcon, MailIcon } from "./Icons";
 import { Copyright, PageFrame, SiteNav, Tag } from "./SiteChrome";
 
 const CONTACT_ICONS: Record<ContactIcon, () => React.JSX.Element> = {
@@ -16,6 +16,8 @@ export interface HomePageProps {
   nameLatin: string;
   roles: TagItem[];
   intro: string[];
+  /** Full autobiography behind 閱讀完整自傳, one entry per heading. */
+  bio: { title: string; body: string }[];
   /** Photo URL, or undefined to show the design's placeholder. */
   photoSrc?: string;
   jobs: Job[];
@@ -29,6 +31,7 @@ export default function HomePage({
   nameLatin,
   roles,
   intro,
+  bio,
   photoSrc,
   jobs,
   skills,
@@ -62,6 +65,22 @@ export default function HomePage({
               {paragraph}
             </p>
           ))}
+          <details className="bio">
+            <summary className="bio__toggle">
+              <span className="bio__more">閱讀完整自傳</span>
+              <span className="bio__less">收合自傳</span>
+              <ChevronDownIcon className="bio__chevron" />
+            </summary>
+            {/* h2, not the design's h3: these sit directly under the page h1. */}
+            <div className="bio__sections">
+              {bio.map((part) => (
+                <div key={part.title}>
+                  <h2 className="bio__title">{part.title}</h2>
+                  <p className="bio__body">{part.body}</p>
+                </div>
+              ))}
+            </div>
+          </details>
         </div>
       </section>
 
