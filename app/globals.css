@@ -537,3 +537,16 @@ a:hover {
   font-size: 15px;
   color: var(--muted);
 }
+
+/* ===== Page: 404 (not drawn in design v1) ===== */
+.not-found__title {
+  margin-top: 56px;
+}
+.not-found__body {
+  margin: 14px 0 0;
+  padding-bottom: 24px;
+  border-bottom: 1px solid var(--border);
+  font-size: 18px;
+  line-height: 1.7;
+  color: var(--muted-dark);
+}
