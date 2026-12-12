@@ -524,13 +524,14 @@ a:hover {
   flex: 1;
   overflow: auto;
   display: flex;
-  align-items: flex-start;
-  justify-content: center;
   padding: 24px;
   background: var(--thumb-bg);
 }
+/* margin:auto, not justify-content:center: centering with justify-content
+   pushes an oversized diagram past the left edge where it cannot be scrolled to. */
 .diagram-viewer__image {
   max-width: none;
+  margin: auto;
 }
 .diagram-viewer__empty {
   margin: auto;

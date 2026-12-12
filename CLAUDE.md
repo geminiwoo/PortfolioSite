@@ -26,3 +26,4 @@ Design imports follow the `design-to-code` skill.
 - Push to `main` deploys via `.github/workflows/deploy.yml` (OIDC role: sync + invalidate only). Repo variables `AWS_DEPLOY_ROLE`, `SITE_BUCKET`, `DISTRIBUTION_ID` come from `terraform output`.
 - `terraform apply` is run by a human after reviewing the plan: `aws sso login --profile shunikit`, then `terraform -chdir=infra plan`.
 - Assets live in `public/` and ship with each deploy; there is no separate asset bucket.
+- Diagrams: Excalidraw sources live in iCloud (`System Design/`, including subfolders such as `Patterns/`). Export each to `public/diagrams/<Name>.svg` (fonts embedded, no embedded scene), then run `node scripts/diagram-thumbs.mjs` to regenerate the WebP card thumbnails in `public/diagrams/thumbs/`.

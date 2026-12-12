@@ -8,8 +8,10 @@ export interface DiagramCard {
   id: string;
   title: string;
   file: string;
-  /** Image URL, or undefined while the SVG has not been added to public/diagrams. */
+  /** Full SVG for the viewer, or undefined while it has not been added to public/diagrams. */
   src?: string;
+  /** Small WebP for the card; falls back to the full SVG when missing. */
+  thumbSrc?: string;
 }
 
 export interface NotesGroup {
@@ -52,9 +54,14 @@ export default function NotesPage({ intro, groups, copyright, openDiagram, onOpe
           <div className="diagram-grid">
             {group.diagrams.map((diagram) => (
               <article key={diagram.id} className="diagram-card">
-                {diagram.src ? (
+                {diagram.thumbSrc ?? diagram.src ? (
                   // eslint-disable-next-line @next/next/no-img-element
-                  <img className="diagram-card__thumb" src={diagram.src} alt={diagram.title} loading="lazy" />
+                  <img
+                    className="diagram-card__thumb"
+                    src={diagram.thumbSrc ?? diagram.src}
+                    alt={diagram.title}
+                    loading="lazy"
+                  />
                 ) : (
                   <div className="diagram-card__thumb diagram-card__thumb--placeholder">{diagram.file}</div>
                 )}
