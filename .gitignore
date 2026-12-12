@@ -4,3 +4,11 @@ out/
 next-env.d.ts
 *.tsbuildinfo
 .DS_Store
+
+# Terraform (plan files embed the full state)
+infra/.terraform/
+*.tfstate
+*.tfstate.*
+*.tfplan
+*.tfvars
+crash.log

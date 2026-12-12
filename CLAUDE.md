@@ -18,3 +18,11 @@ Design imports follow the `design-to-code` skill.
 - Integration layer: `components/app/` (containers; `lib/content.ts` holds the data they pass down)
 - Checks: `npx tsc --noEmit`, `npx next build`
 - Behaviour workflow: no spec or ticket process yet. A design change that implies new behaviour (new data, actions, routes) is written up as a short list and agreed with the owner before any code.
+
+## Deployment
+
+`https://shunikit.com` (www redirects). Static export on private S3 + CloudFront, Terraform in `infra/` (ADR 0001); the Route53 zone and GitHub OIDC provider belong to `../expense-tracker-infra` and are only referenced (ADR 0002).
+
+- Push to `main` deploys via `.github/workflows/deploy.yml` (OIDC role: sync + invalidate only). Repo variables `AWS_DEPLOY_ROLE`, `SITE_BUCKET`, `DISTRIBUTION_ID` come from `terraform output`.
+- `terraform apply` is run by a human after reviewing the plan: `aws sso login --profile shunikit`, then `terraform -chdir=infra plan`.
+- Assets live in `public/` and ship with each deploy; there is no separate asset bucket.

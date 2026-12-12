@@ -13,7 +13,7 @@ const NAV_ITEMS: { key: NavKey; href: string; label: string; icon: ReactNode }[]
   { key: "notes", href: "/notes", label: "架構筆記", icon: <DiagramIcon /> },
 ];
 
-export function SiteNav({ current }: { current: NavKey }) {
+export function SiteNav({ current }: { current?: NavKey }) {
   return (
     <nav aria-label="主選單" className="site-nav">
       {NAV_ITEMS.map((item) => (

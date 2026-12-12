@@ -1,0 +1,77 @@
+name: Deploy
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+# One deploy at a time; a newer push waits rather than racing the sync.
+concurrency:
+  group: deploy
+  cancel-in-progress: false
+
+env:
+  AWS_REGION: ap-southeast-1
+  SITE_URL: https://shunikit.com
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      id-token: write # required to request the OIDC token
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+
+      - run: npm ci
+      - run: npx tsc --noEmit
+      - run: npx next build
+
+      # Role, bucket and distribution come from repo variables (none are
+      # secret); values are the outputs of infra/. The role can only sync this
+      # bucket and invalidate this distribution.
+      - uses: aws-actions/configure-aws-credentials@v4
+        with:
+          role-to-assume: ${{ vars.AWS_DEPLOY_ROLE }}
+          aws-region: ${{ env.AWS_REGION }}
+
+      # Hashed build assets never change under the same name: cache for a year.
+      # Everything else (HTML, PDF, images, diagrams) keeps stable names and is
+      # refreshed by the invalidation below.
+      - name: Sync to S3
+        run: |
+          aws s3 sync out/_next/static "s3://${{ vars.SITE_BUCKET }}/_next/static" \
+            --cache-control "public, max-age=31536000, immutable"
+          aws s3 sync out "s3://${{ vars.SITE_BUCKET }}" --delete \
+            --exclude "_next/static/*"
+
+      - name: Invalidate CloudFront
+        run: |
+          id=$(aws cloudfront create-invalidation \
+            --distribution-id "${{ vars.DISTRIBUTION_ID }}" \
+            --paths "/*" --query Invalidation.Id --output text)
+          aws cloudfront wait invalidation-completed \
+            --distribution-id "${{ vars.DISTRIBUTION_ID }}" --id "$id"
+
+      - name: Smoke test
+        run: |
+          fail=0
+          check() { # url expected-status
+            status=$(curl -sS -o /dev/null -w '%{http_code}' "$1")
+            if [ "$status" = "$2" ]; then echo "PASS $status $1"; else echo "FAIL $status (want $2) $1"; fail=1; fi
+          }
+          check "$SITE_URL/" 200
+          check "$SITE_URL/experience/" 200
+          check "$SITE_URL/experience" 200
+          check "$SITE_URL/notes/" 200
+          check "$SITE_URL/does-not-exist/" 404
+          check "https://www.shunikit.com/notes/" 301
+          location=$(curl -sS -o /dev/null -w '%{redirect_url}' https://www.shunikit.com/notes/)
+          if [ "$location" = "$SITE_URL/notes/" ]; then echo "PASS www -> $location"; else echo "FAIL www -> $location"; fail=1; fi
+          exit $fail
