@@ -261,6 +261,7 @@ export const diagramGroups: DiagramGroup[] = [
       { title: "Google News", file: "GoogleNewsDesign.svg" },
       { title: "Ad Click Aggregator", file: "AdClickAggregator.svg" },
       { title: "AI System Design", file: "AISystemDesign.svg" },
+      { title: "Hybrid Cloud Architecture", file: "HybridCloudArch.svg" },
     ],
   },
   {
@@ -283,6 +284,8 @@ export const diagramGroups: DiagramGroup[] = [
       { title: "Kafka", file: "Kafka.svg" },
       { title: "Redis", file: "Redis.svg" },
       { title: "Cassandra", file: "Cassandra.svg" },
+      { title: "Elasticsearch", file: "Elasticsearch.svg" },
+      { title: "PostgreSQL", file: "PostgreSQL.svg" },
       { title: "Docker", file: "Docker.svg" },
       { title: "Kubernetes", file: "Kubernetes.svg" },
       { title: "Ansible", file: "Ansible.svg" },
@@ -297,6 +300,9 @@ export const diagramGroups: DiagramGroup[] = [
       { title: "DevSecOps", file: "DevSecOps.svg" },
       { title: "MLOps", file: "MLOps.svg" },
       { title: "AI Workflow", file: "AIWorkflow.svg" },
+      { title: "Air-gapped Deploy", file: "AirgappedDeploy.svg" },
+      { title: "Hybrid Cloud Ops", file: "HybridCloudOps.svg" },
+      { title: "AI Platform Operation", file: "AIPlatformOperation.svg" },
     ],
   },
   {
