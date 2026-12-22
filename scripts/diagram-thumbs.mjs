@@ -62,9 +62,23 @@ for (const file of svgs) {
       canvas.height = Math.max(1, Math.round(sh * scale));
       const ctx = canvas.getContext("2d");
       ctx.imageSmoothingQuality = "high";
-      if (sh === img.naturalHeight) ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
-      else ctx.drawImage(img, 0, 0, sw, sh, 0, 0, canvas.width, canvas.height);
-      return canvas.toDataURL("image/webp", quality);
+      const draw = () => {
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+        if (sh === img.naturalHeight) ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+        else ctx.drawImage(img, 0, 0, sw, sh, 0, 0, canvas.width, canvas.height);
+        return canvas.toDataURL("image/webp", quality);
+      };
+      // decode() can resolve before the embedded @font-face data URLs are ready (an SVG
+      // with many CJK font subsets drew with no text at all), so redraw until two
+      // frames match.
+      let prev = draw();
+      for (let i = 0; i < 20; i++) {
+        await new Promise((r) => setTimeout(r, 250));
+        const next = draw();
+        if (next === prev) break;
+        prev = next;
+      }
+      return prev;
     },
     { src: `${origin}/${encodeURIComponent(file)}`, width: WIDTH, height: HEIGHT, quality: QUALITY },
   );
