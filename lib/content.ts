@@ -262,6 +262,7 @@ export const diagramGroups: DiagramGroup[] = [
       { title: "Ad Click Aggregator", file: "AdClickAggregator.svg" },
       { title: "AI System Design", file: "AISystemDesign.svg" },
       { title: "Hybrid Cloud Architecture", file: "HybridCloudArch.svg" },
+      { title: "Hybrid Cloud Ops", file: "HybridCloudOps.svg" },
     ],
   },
   {
@@ -301,7 +302,6 @@ export const diagramGroups: DiagramGroup[] = [
       { title: "MLOps", file: "MLOps.svg" },
       { title: "AI Workflow", file: "AIWorkflow.svg" },
       { title: "Air-gapped Deploy", file: "AirgappedDeploy.svg" },
-      { title: "Hybrid Cloud Ops", file: "HybridCloudOps.svg" },
       { title: "AI Platform Operation", file: "AIPlatformOperation.svg" },
     ],
   },
